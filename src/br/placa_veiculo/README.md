@@ -11,7 +11,8 @@ Value Object para validação e formatação de placas de veículos brasileiros.
 ## Uso
 
 ```typescript
-import { PlacaVeiculo } from '@devix-tecnologia/value-objects'
+import { PlacaVeiculo } from '@devix-tecnologia/value-objects/br'
+// ou, como antes: from '@devix-tecnologia/value-objects'
 
 // Formato Antigo
 const placaAntiga = new PlacaVeiculo('ABC-1234')

@@ -1,4 +1,4 @@
-import { IBaseClassText, ValidConfig } from '../types/base_class.js'
+import { IBaseClassText, ValidConfig } from '../../types/base_class.js'
 
 type PlateFormat = 'ANTIGA' | 'MERCOSUL' | 'INVALID'
 

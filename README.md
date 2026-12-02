@@ -32,16 +32,29 @@ new ImagemBase64(dataUri).format // 'PNG', 'JPEG', 'WEBP'…
 
 Requires Node.js 22 or later. The types work with TypeScript 4.7 or later.
 
+### Import paths
+
+| Path                                 | Exports                                                                           |
+| ------------------------------------ | --------------------------------------------------------------------------------- |
+| `@devix-tecnologia/value-objects`    | Everything: `Telefone`, `ImagemBase64` and, for compatibility, the Brazilian ones |
+| `@devix-tecnologia/value-objects/br` | Brazilian rules: `CpfCnpj`, `PlacaVeiculo` and their types                        |
+
+`Telefone` stays in the root: it is international, with the Brazilian rules when the country code is 55.
+
+```typescript
+import { CpfCnpj, PlacaVeiculo } from '@devix-tecnologia/value-objects/br'
+```
+
 ## Value objects
 
 Every value object has `isValid()`, `formatted`, `toJSON()`, `toString()` and `equals()`. The class names are in Portuguese, as the domain is Brazilian.
 
-| Class          | What it holds                                                      | Details                                            |
-| -------------- | ------------------------------------------------------------------ | -------------------------------------------------- |
-| `CpfCnpj`      | CPF or CNPJ, numeric or alphanumeric                               | [src/cpf_cnpj](./src/cpf_cnpj/README.md)           |
-| `Telefone`     | Phone number, with country code and Brazilian area code (DDD)      | [src/telefone](./src/telefone/README.md)           |
-| `PlacaVeiculo` | Vehicle plate, old (`ABC-1234`) or Mercosul (`ABC1D23`)            | [src/placa_veiculo](./src/placa_veiculo/README.md) |
-| `ImagemBase64` | Base64 image or data URI, with the format read from the file bytes | [src/imagem_base64](./src/imagem_base64/README.md) |
+| Class          | What it holds                                                      | Details                                                  |
+| -------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
+| `CpfCnpj`      | CPF or CNPJ, numeric or alphanumeric                               | [src/br/cpf_cnpj](./src/br/cpf_cnpj/README.md)           |
+| `Telefone`     | Phone number, with country code and Brazilian area code (DDD)      | [src/telefone](./src/telefone/README.md)                 |
+| `PlacaVeiculo` | Vehicle plate, old (`ABC-1234`) or Mercosul (`ABC1D23`)            | [src/br/placa_veiculo](./src/br/placa_veiculo/README.md) |
+| `ImagemBase64` | Base64 image or data URI, with the format read from the file bytes | [src/imagem_base64](./src/imagem_base64/README.md)       |
 
 ### CpfCnpj
 
@@ -73,6 +86,7 @@ const placa = new PlacaVeiculo('ABC1234')
 placa.isValid() // true
 placa.formatted // 'ABC-1234'
 placa.format // 'ANTIGA' ('MERCOSUL' for ABC1D23)
+
 ```
 
 ### ImagemBase64

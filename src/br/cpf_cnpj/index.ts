@@ -1,4 +1,4 @@
-import { IBaseClassNumbers, ValidConfig } from '../types/base_class.js'
+import { IBaseClassNumbers, ValidConfig } from '../../types/base_class.js'
 
 type DocType = 'CPF' | 'CNPJ' | 'INVALID'
 
