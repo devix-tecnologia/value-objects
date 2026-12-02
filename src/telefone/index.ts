@@ -14,8 +14,10 @@ interface PhoneInput {
  * É possível cadastrar usando formato string para números Brasileiros.
  * Aceita formatos como: 27 97645-5555 ou 55 27 97645-5555.
  * Desconsidera espaços e qq caracter não numérico
+ *
+ * `Telefone` é o mesmo construtor, com o nome antigo (alias).
  */
-class Telefone implements IBaseClassNumbers {
+class Phone implements IBaseClassNumbers {
   private _phoneNum: string = ''
   private _areaCode: string = ''
   private _countryCode: string = ''
@@ -77,7 +79,7 @@ class Telefone implements IBaseClassNumbers {
   }
 
   get version(): string {
-    return Telefone.VERSION
+    return Phone.VERSION
   }
 
   get validation(): string {
@@ -136,12 +138,12 @@ class Telefone implements IBaseClassNumbers {
     return this._isValid
   }
 
-  equals(other: Telefone | unknown): boolean {
+  equals(other: Phone | unknown): boolean {
     if (!this._isValid) return false
 
     try {
       const otherPhone =
-        other instanceof Telefone ? other : new Telefone(other as string)
+        other instanceof Phone ? other : new Phone(other as string)
       return this.value === otherPhone.value
     } catch {
       return false
@@ -166,4 +168,5 @@ class Telefone implements IBaseClassNumbers {
   }
 }
 
-export { Telefone, type PhoneInput }
+/** O nome antigo de `Phone`: o mesmo construtor e o mesmo tipo. */
+export { Phone, Phone as Telefone, type PhoneInput }

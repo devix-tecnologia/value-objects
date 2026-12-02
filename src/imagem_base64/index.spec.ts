@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ImagemBase64 } from './index'
+import { Base64Image, ImagemBase64 } from './index'
 
 describe('ImagemBase64', () => {
   // Base64 real de imagens mínimas para teste
@@ -297,5 +297,16 @@ describe('ImagemBase64', () => {
         /Invalid base64 image/
       )
     })
+  })
+})
+
+describe('Base64Image e o alias ImagemBase64', () => {
+  it('são o mesmo construtor', () => {
+    expect(ImagemBase64).toBe(Base64Image)
+    expect(
+      new ImagemBase64(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg=='
+      )
+    ).toBeInstanceOf(Base64Image)
   })
 })

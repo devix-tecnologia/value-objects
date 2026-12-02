@@ -12,8 +12,10 @@ import {
  * Valida se a string fornecida é uma imagem base64 válida.
  * Detecta o formato da imagem.
  * Aceita tanto strings base64 puras quanto data URIs.
+ *
+ * `ImagemBase64` é o mesmo construtor, com o nome antigo (alias).
  */
-class ImagemBase64 implements IBaseClassText {
+class Base64Image implements IBaseClassText {
   private _content: string = ''
   private _format: ImageFormat = 'unknown'
   private _isValid: boolean = false
@@ -30,7 +32,7 @@ class ImagemBase64 implements IBaseClassText {
   }
 
   get version(): string {
-    return ImagemBase64.VERSION
+    return Base64Image.VERSION
   }
 
   get validation(): string {
@@ -96,14 +98,12 @@ class ImagemBase64 implements IBaseClassText {
     return this._isValid
   }
 
-  equals(other: ImagemBase64 | unknown): boolean {
+  equals(other: Base64Image | unknown): boolean {
     if (!this._isValid) return false
 
     try {
       const otherImage =
-        other instanceof ImagemBase64
-          ? other
-          : new ImagemBase64(other as string)
+        other instanceof Base64Image ? other : new Base64Image(other as string)
       if (!otherImage.isValid()) return false
 
       return this.content === otherImage.content
@@ -162,4 +162,5 @@ class ImagemBase64 implements IBaseClassText {
   }
 }
 
-export { ImagemBase64 }
+/** O nome antigo de `Base64Image`: o mesmo construtor e o mesmo tipo. */
+export { Base64Image, Base64Image as ImagemBase64 }
