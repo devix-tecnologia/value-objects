@@ -21,8 +21,8 @@ new ImagemBase64('') // isValid() retorna false
 O componente `ImagemBase64` cria um objeto de valor que valida e gerencia imagens codificadas em base64. Ele suporta:
 
 - **Validação**: Verifica se a string fornecida é um base64 válido e corresponde a um formato de imagem conhecido (ex.: PNG, JPEG, GIF, etc.).
-- **Detecção de formato**: Identifica automaticamente o formato da imagem com base no conteúdo ou no cabeçalho da data URI.
-- **Flexibilidade**: Aceita tanto strings base64 puras quanto data URIs no formato `data:image/[formato];base64,[conteúdo]`.
+- **Detecção de formato**: No base64 puro, identifica o formato pela assinatura dos primeiros bytes do arquivo (WHATWG MIME Sniffing e a especificação de cada formato). Na data URI, pelo tipo MIME do cabeçalho (`image/png`, `image/svg+xml`, `image/x-icon`...); tipo desconhecido torna o objeto inválido.
+- **Flexibilidade**: Aceita tanto strings base64 puras quanto data URIs no formato `data:image/[subtipo];base64,[conteúdo]` (sem `;base64` a data URI é recusada, como define a RFC 2397).
 
 Caracteres inválidos ou strings malformadas resultam em um objeto inválido (`isValid() === false`).
 
@@ -30,7 +30,7 @@ Caracteres inválidos ou strings malformadas resultam em um objeto inválido (`i
 
 O código principal está em `index.ts`. Ele depende de:
 
-- `image-formats.js`: Contém definições de formatos de imagem e funções auxiliares como `findFormatByPrefix`.
+- `image-formats.js`: Contém definições de formatos de imagem e funções auxiliares como `findFormatBySignature` e `findFormatByMimeType`.
 - `../types/base_class.js`: Define a interface `IBaseClassText` e o tipo `ValidConfig`.
 
 ## Funcionalidades principais

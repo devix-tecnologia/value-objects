@@ -214,7 +214,7 @@ describe('ImagemBase64', () => {
       },
     ]
 
-    it.fails.each(arquivos)(
+    it.each(arquivos)(
       'detecta $formato pela assinatura do arquivo ($base64)',
       ({ formato, base64 }) => {
         const img = new ImagemBase64(base64)
@@ -241,47 +241,44 @@ describe('ImagemBase64', () => {
   describe('Tipo MIME', () => {
     const svg = btoa('<svg xmlns="http://www.w3.org/2000/svg"/>')
 
-    it.fails('monta a data URI do SVG com image/svg+xml', () => {
+    it('monta a data URI do SVG com image/svg+xml', () => {
       const img = new ImagemBase64(svg)
       expect(img.formatted).toBe(`data:image/svg+xml;base64,${svg}`)
       expect(img.toJSON()).toMatchObject({ mimeType: 'image/svg+xml' })
     })
 
-    it.fails('monta a data URI do ICO com o tipo MIME do formato', () => {
+    it('monta a data URI do ICO com o tipo MIME do formato', () => {
       const ico = base64DeBytes([0, 0, 1, 0, 1, 0, 16, 16, 0, 0, 1, 0, 32, 0])
       expect(new ImagemBase64(ico).formatted).toBe(
         `data:image/x-icon;base64,${ico}`
       )
     })
 
-    it.fails('lê o formato da data URI image/svg+xml', () => {
+    it('lê o formato da data URI image/svg+xml', () => {
       const img = new ImagemBase64(`data:image/svg+xml;base64,${svg}`)
       expect(img.isValid()).toBe(true)
       expect(img.format).toBe('SVG')
       expect(img.formatInfo.mimeType).toBe('image/svg+xml')
     })
 
-    it.fails(
-      'lê o formato da data URI image/jpg como JPEG e image/vnd.microsoft.icon como ICO',
-      () => {
-        expect(
-          new ImagemBase64(`data:image/jpg;base64,${exemplos.jpeg.puro}`).format
-        ).toBe('JPEG')
-        const ico = base64DeBytes([0, 0, 1, 0, 1, 0, 16, 16, 0, 0, 1, 0, 32, 0])
-        expect(
-          new ImagemBase64(`data:image/vnd.microsoft.icon;base64,${ico}`).format
-        ).toBe('ICO')
-      }
-    )
+    it('lê o formato da data URI image/jpg como JPEG e image/vnd.microsoft.icon como ICO', () => {
+      expect(
+        new ImagemBase64(`data:image/jpg;base64,${exemplos.jpeg.puro}`).format
+      ).toBe('JPEG')
+      const ico = base64DeBytes([0, 0, 1, 0, 1, 0, 16, 16, 0, 0, 1, 0, 32, 0])
+      expect(
+        new ImagemBase64(`data:image/vnd.microsoft.icon;base64,${ico}`).format
+      ).toBe('ICO')
+    })
 
-    it.fails('rejeita data URI de tipo de imagem desconhecido', () => {
+    it('rejeita data URI de tipo de imagem desconhecido', () => {
       const img = new ImagemBase64(`data:image/foo;base64,${exemplos.png.puro}`)
       expect(img.isValid()).toBe(false)
     })
 
     // RFC 2397: sem ";base64" os dados da data URI são texto com codificação por cento,
     // não base64.
-    it.fails('rejeita data URI sem ;base64', () => {
+    it('rejeita data URI sem ;base64', () => {
       const img = new ImagemBase64(`data:image/png,${exemplos.png.puro}`)
       expect(img.isValid()).toBe(false)
     })
