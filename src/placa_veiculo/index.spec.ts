@@ -37,6 +37,11 @@ describe('PlacaVeiculo', () => {
   })
 
   describe('Formato Mercosul (ABC1D23)', () => {
+    // Contran, Resolução nº 780/2019: a placa Mercosul tem 3 letras, 1 algarismo, 1 letra e 2 algarismos, sem hífen.
+    it.fails('formata a placa Mercosul sem hífen', () => {
+      expect(new PlacaVeiculo('abc1d23').formatted).toBe('ABC1D23')
+    })
+
     it('aceita placa Mercosul válida sem formatação', () => {
       const placa = new PlacaVeiculo('ABC1D23')
       expect(placa.isValid()).toBe(true)

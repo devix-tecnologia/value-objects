@@ -14,11 +14,14 @@ describe('CpfCnpj', () => {
       '77777777777',
       '88888888888',
       '99999999999',
-      '12345678909',
     ]
 
     it.each(numerosInvalidos)('rejeita o número bloqueado %s', (numero) => {
       expect(new CpfCnpj(numero).isValid()).toBe(false)
+    })
+
+    it.fails('aceita 123.456.789-09: o dígito verificador é válido e não é número de dígitos repetidos', () => {
+      expect(new CpfCnpj('123.456.789-09').isValid()).toBe(true)
     })
 
     it('aceita CPF válido em diferentes formatos', () => {
