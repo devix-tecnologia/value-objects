@@ -61,6 +61,9 @@ jobs:
         run: |
           echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > .npmrc
           echo "@devix-tecnologia:registry=https://npm.pkg.github.com" >> .npmrc
-          pnpm publish --registry https://npm.pkg.github.com --no-git-checks
+          # Sem o @semantic-release/git, a versão nova só existe na tag e no package.json
+          # do checkout (gravado pelo @semantic-release/npm). Publica só quando o
+          # semantic-release criou a tag desta versão no HEAD.
+          if git tag --points-at HEAD | grep -qx "v$(node -p "require('./package.json').version")"; then pnpm publish --registry https://npm.pkg.github.com --no-git-checks; else echo "Sem versão nova; nada a publicar no GitHub Packages."; fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
