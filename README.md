@@ -23,7 +23,7 @@ import { CpfCnpj, Telefone, PlacaVeiculo, ImagemBase64 } from '@devix-tecnologia
 new CpfCnpj('52998224725').formatted         // '529.982.247-25'
 new CpfCnpj('12ABC34501DE35').isValid()      // true (alphanumeric CNPJ)
 new Telefone('27 97645-5555').formatted      // '+55 27 97645-5555'
-new PlacaVeiculo('abc1d23').formatted        // 'ABC-1D23' (format: 'MERCOSUL')
+new PlacaVeiculo('abc1d23').formatted        // 'ABC1D23' (format: 'MERCOSUL')
 new ImagemBase64(dataUri).format             // 'PNG', 'JPEG', 'WEBP'…
 ```
 

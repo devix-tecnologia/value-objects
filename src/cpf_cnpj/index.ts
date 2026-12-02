@@ -128,7 +128,6 @@ class CpfCnpj implements IBaseClassNumbers {
       '77777777777',
       '88888888888',
       '99999999999',
-      '12345678909',
     ]
     if (blocklist.includes(this._docId)) return false
 

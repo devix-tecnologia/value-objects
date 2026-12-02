@@ -67,8 +67,8 @@ class PlacaVeiculo implements IBaseClassText {
       return `${this._plate.slice(0, 3)}-${this._plate.slice(3)}`
     }
 
-    // ABC1D23 -> ABC-1D23
-    return `${this._plate.slice(0, 3)}-${this._plate.slice(3)}`
+    // ABC1D23: a placa Mercosul não tem hífen (Contran, Resolução nº 780/2019)
+    return this._plate
   }
 
   get unformatted(): string {

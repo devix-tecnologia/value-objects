@@ -38,7 +38,7 @@ describe('PlacaVeiculo', () => {
 
   describe('Formato Mercosul (ABC1D23)', () => {
     // Contran, Resolução nº 780/2019: a placa Mercosul tem 3 letras, 1 algarismo, 1 letra e 2 algarismos, sem hífen.
-    it.fails('formata a placa Mercosul sem hífen', () => {
+    it('formata a placa Mercosul sem hífen', () => {
       expect(new PlacaVeiculo('abc1d23').formatted).toBe('ABC1D23')
     })
 
@@ -61,7 +61,7 @@ describe('PlacaVeiculo', () => {
     it('aceita placa Mercosul com hífen', () => {
       const placa = new PlacaVeiculo('ABC-1D23')
       expect(placa.isValid()).toBe(true)
-      expect(placa.formatted).toBe('ABC-1D23')
+      expect(placa.formatted).toBe('ABC1D23')
     })
 
     it('aceita placa Mercosul com espaços', () => {
@@ -78,7 +78,7 @@ describe('PlacaVeiculo', () => {
 
     it('formata corretamente placa Mercosul', () => {
       const placa = new PlacaVeiculo('XYZ9A87')
-      expect(placa.formatted).toBe('XYZ-9A87')
+      expect(placa.formatted).toBe('XYZ9A87')
     })
 
     it('aceita placa Mercosul com letra I na 5ª posição', () => {
@@ -204,7 +204,7 @@ describe('PlacaVeiculo', () => {
       expect(json).toEqual({
         type: 'VEHICLE_PLATE',
         value: 'ABC1D23',
-        formatted: 'ABC-1D23',
+        formatted: 'ABC1D23',
         format: 'MERCOSUL',
         isValid: true,
         version: '1.0.0',
@@ -220,7 +220,7 @@ describe('PlacaVeiculo', () => {
 
     it('retorna placa Mercosul formatada', () => {
       const placa = new PlacaVeiculo('ABC1D23')
-      expect(placa.toString()).toBe('ABC-1D23')
+      expect(placa.toString()).toBe('ABC1D23')
     })
   })
 

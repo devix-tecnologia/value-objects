@@ -24,7 +24,7 @@ console.log(placaAntiga.isOldFormat()) // true
 const placaMercosul = new PlacaVeiculo('ABC1D23')
 console.log(placaMercosul.isValid()) // true
 console.log(placaMercosul.format) // 'MERCOSUL'
-console.log(placaMercosul.formatted) // 'ABC-1D23'
+console.log(placaMercosul.formatted) // 'ABC1D23' (a Mercosul não tem hífen)
 console.log(placaMercosul.isMercosul()) // true
 
 // Validação e comparação
@@ -41,7 +41,7 @@ console.log(placa1.equals(placa2)) // true
 
 ### Formato Mercosul (ABC1D23)
 - 3 letras + 1 número + 1 letra + 2 números
-- Exemplo: `ABC-1D23`, `XYZ9A87`, `ODC-8I63`
+- Exemplo: `ABC1D23`, `XYZ9A87`, `ODC8I63` (aceita também com hífen ou espaço na entrada; o `formatted` sai sem hífen)
 
 ## API
 

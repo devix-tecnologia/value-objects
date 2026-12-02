@@ -20,7 +20,7 @@ describe('CpfCnpj', () => {
       expect(new CpfCnpj(numero).isValid()).toBe(false)
     })
 
-    it.fails('aceita 123.456.789-09: o dígito verificador é válido e não é número de dígitos repetidos', () => {
+    it('aceita 123.456.789-09: o dígito verificador é válido e não é número de dígitos repetidos', () => {
       expect(new CpfCnpj('123.456.789-09').isValid()).toBe(true)
     })
 
