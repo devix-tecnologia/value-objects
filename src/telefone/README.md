@@ -31,3 +31,10 @@ tel.onlyNumbers // 5527976430476
 
 tel.equals('5527976430476') // true
 ```
+
+## Regras de validação (Brasil)
+
+- DDD da lista da Anatel.
+- Número do assinante com 8 dígitos (fixo) ou 9 dígitos (celular). O celular de 9 dígitos
+  começa sempre por 9 (Resolução Anatel nº 553/2010; Regulamento Geral de Numeração,
+  Resolução nº 749/2022).

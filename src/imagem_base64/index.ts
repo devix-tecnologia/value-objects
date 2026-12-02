@@ -3,7 +3,8 @@ import {
   imageFormats,
   type ImageFormat,
   type ImageFormatInfo,
-  findFormatByPrefix,
+  findFormatBySignature,
+  findFormatByMimeType,
 } from './image-formats.js'
 
 /**
@@ -60,7 +61,7 @@ class ImagemBase64 implements IBaseClassText {
     if (this._isDataUri) {
       return this._content
     }
-    return `data:image/${this._format.toLowerCase()};base64,${this._content}`
+    return `data:${imageFormats[this._format].mimeType};base64,${this._content}`
   }
 
   toJSON(): object {
@@ -78,7 +79,7 @@ class ImagemBase64 implements IBaseClassText {
       format: this._format,
       isValid: true,
       version: this.version,
-      mimeType: `image/${this._format.toLowerCase()}`,
+      mimeType: imageFormats[this._format].mimeType,
       isDataUri: this._isDataUri,
     }
   }
@@ -116,18 +117,26 @@ class ImagemBase64 implements IBaseClassText {
       return
     }
 
-    // Verifica se é data URI
+    // Verifica se é data URI: data:image/<subtipo>[;parâmetros];base64,<conteúdo>
+    // (RFC 2397: sem ";base64" os dados são texto com codificação por cento)
     if (this._content.startsWith('data:image/')) {
       this._isDataUri = true
-      const [header, base64Content] = this._content.split(',')
+      const virgula = this._content.indexOf(',')
+      if (virgula < 0) return
+      const [mimeType, ...parametros] = this._content
+        .slice('data:'.length, virgula)
+        .split(';')
+      const base64Content = this._content.slice(virgula + 1)
 
-      if (!base64Content || !this.isBase64String(base64Content)) {
+      if (!parametros.some((p) => p.trim().toLowerCase() === 'base64')) {
+        return
+      }
+      if (!this.isBase64String(base64Content)) {
         return
       }
 
-      const format = header.split('data:image/')[1].split(';')[0].toUpperCase()
-      this._format = format === 'JPG' ? 'JPEG' : (format as ImageFormat)
-      this._isValid = true
+      this._format = findFormatByMimeType(mimeType)
+      this._isValid = this._format !== 'unknown'
       return
     }
 
@@ -137,7 +146,7 @@ class ImagemBase64 implements IBaseClassText {
     }
 
     // Detecta o formato
-    this._format = findFormatByPrefix(this._content)
+    this._format = findFormatBySignature(this._content)
     this._isValid = this._format !== 'unknown'
   }
 

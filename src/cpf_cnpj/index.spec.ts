@@ -45,14 +45,33 @@ describe('CpfCnpj', () => {
     })
 
     it('aceita CNPJ alfanumérico (novo padrão Receita Federal)', () => {
-      const formatted = '12.ABC.345/6780-41'
+      const formatted = '12.ABC.345/6780-52'
       const doc = new CpfCnpj(formatted)
       expect(doc.isValid()).toBe(true)
       expect(doc.type).toBe('CNPJ')
     })
 
+    // Regra do DV: cada caractere vale o código ASCII menos 48 (0 = 0, 9 = 9, A = 17, Z = 42),
+    // pesos de 2 a 9 da direita para a esquerda, módulo 11.
+    // Fontes: Receita Federal, Perguntas e respostas — CNPJ alfanumérico, pergunta 14
+    // https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf
+    // Serpro, Cálculo dos dígitos verificadores de CNPJ alfanumérico (exemplo 12.ABC.345/01DE-35)
+    // https://serpro.gov.br/menu/noticias/videos/calculodvcnpjalfanaumerico.pdf
+    it('aceita o exemplo oficial da Receita e do Serpro (12.ABC.345/01DE-35)', () => {
+      const doc = new CpfCnpj('12.ABC.345/01DE-35')
+      expect(doc.isValid()).toBe(true)
+      expect(doc.type).toBe('CNPJ')
+      expect(doc.value).toBe('12ABC34501DE35')
+    })
+
+    it('rejeita DV calculado com A = 10 em vez de A = 17 (12.ABC.345/6780-41)', () => {
+      const doc = new CpfCnpj('12.ABC.345/6780-41')
+      expect(doc.isValid()).toBe(false)
+      expect(doc.type).toBe('INVALID')
+    })
+
     it('aceita CNPJ alfanumérico em lowercase', () => {
-      const doc = new CpfCnpj('12.abc.345/6780-41')
+      const doc = new CpfCnpj('12.abc.345/6780-52')
       expect(doc.isValid()).toBe(true)
       expect(doc.type).toBe('CNPJ')
     })
@@ -86,13 +105,13 @@ describe('CpfCnpj', () => {
     })
 
     it('formata CNPJ alfanumérico corretamente', () => {
-      const doc = new CpfCnpj('12ABC345678041')
-      expect(doc.formatted).toBe('12.ABC.345/6780-41')
-      expect(doc.value).toBe('12ABC345678041')
+      const doc = new CpfCnpj('12ABC345678052')
+      expect(doc.formatted).toBe('12.ABC.345/6780-52')
+      expect(doc.value).toBe('12ABC345678052')
     })
 
     it('retorna value e onlyNumbers com mesmo conteúdo (backward compat)', () => {
-      const doc = new CpfCnpj('12.ABC.345/6780-41')
+      const doc = new CpfCnpj('12.ABC.345/6780-52')
       expect(doc.value).toBe(doc.onlyNumbers)
     })
   })
@@ -141,8 +160,8 @@ describe('CpfCnpj', () => {
     })
 
     it('compara CNPJs alfanuméricos corretamente', () => {
-      const doc = new CpfCnpj('12.ABC.345/6780-41')
-      expect(doc.equals('12ABC345678041')).toBe(true)
+      const doc = new CpfCnpj('12.ABC.345/6780-52')
+      expect(doc.equals('12ABC345678052')).toBe(true)
       expect(doc.equals('12.ABC.345/6780-99')).toBe(false)
     })
 
@@ -160,13 +179,13 @@ describe('CpfCnpj', () => {
     })
 
     it('implementa toJSON para CNPJ alfanumérico', () => {
-      const doc = new CpfCnpj('12.ABC.345/6780-41')
+      const doc = new CpfCnpj('12.ABC.345/6780-52')
       const json = doc.toJSON()
 
       expect(json).toEqual({
         type: 'CNPJ',
-        value: '12ABC345678041',
-        formatted: '12.ABC.345/6780-41',
+        value: '12ABC345678052',
+        formatted: '12.ABC.345/6780-52',
         isValid: true,
         version: expect.any(String),
       })
