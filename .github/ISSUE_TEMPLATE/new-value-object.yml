@@ -1,0 +1,35 @@
+name: New value object
+description: Suggest a value object for the roadmap
+title: '[new] '
+labels: ['enhancement']
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Value object
+      placeholder: 'Cep, ChavePix, Money...'
+    validations:
+      required: true
+  - type: dropdown
+    id: group
+    attributes:
+      label: Group
+      options:
+        - Universal (does not depend on a country)
+        - /br (Brazilian rule)
+        - Another country (describe below)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source of the rules
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Use and examples
+      description: Valid and invalid values, and how you would use it
+    validations:
+      required: true

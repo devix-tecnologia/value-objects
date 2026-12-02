@@ -1,0 +1,37 @@
+name: A rule changed
+description: An official body changed a rule (new format, new digit, new category)
+title: '[rule] '
+labels: ['rule change']
+body:
+  - type: dropdown
+    id: value-object
+    attributes:
+      label: Value object
+      options:
+        - CpfCnpj (CPF)
+        - CpfCnpj (CNPJ)
+        - Telefone
+        - PlacaVeiculo
+        - ImagemBase64
+        - Other or new (describe below)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: Link to the law, resolution, RFC or standard
+    validations:
+      required: true
+  - type: input
+    id: effective
+    attributes:
+      label: Effective date
+      placeholder: '2026-07-01'
+  - type: textarea
+    id: change
+    attributes:
+      label: What changes
+      description: The old rule, the new rule and an example value
+    validations:
+      required: true

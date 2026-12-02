@@ -1,6 +1,10 @@
-import { Telefone } from './telefone/index.js'
-import { CpfCnpj } from './cpf_cnpj/index.js'
-import { ImagemBase64 } from './imagem_base64/index.js'
-import { PlacaVeiculo } from './placa_veiculo/index.js'
+// Raiz: o que não depende de país, com os nomes em inglês. `Phone` é
+// internacional, com as regras brasileiras quando o código do país é 55.
+// `Telefone` e `ImagemBase64` continuam como aliases (o mesmo construtor).
+export { Phone, Telefone, type PhoneInput } from './telefone/index.js'
+export { Base64Image, ImagemBase64 } from './imagem_base64/index.js'
+export * from './measure/index.js'
 
-export { Telefone, CpfCnpj, ImagemBase64, PlacaVeiculo }
+// Regras brasileiras, também em `@devix-tecnologia/value-objects/br`.
+// Reexportadas aqui para não quebrar quem importa da raiz.
+export * from './br/index.js'

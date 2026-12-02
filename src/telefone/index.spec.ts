@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { Telefone } from './index'
+import { Phone, Telefone } from './index'
 
 describe('Telefone', () => {
   describe('Telefones Brasileiros - via string', () => {
@@ -225,5 +225,12 @@ describe('Telefone', () => {
         expect(tel.equals(valor)).toBe(esperado)
       })
     })
+  })
+})
+
+describe('Phone e o alias Telefone', () => {
+  it('são o mesmo construtor', () => {
+    expect(Telefone).toBe(Phone)
+    expect(new Telefone('27 97643-0476')).toBeInstanceOf(Phone)
   })
 })

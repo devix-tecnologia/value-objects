@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <!--
+      Linha do tempo das regras (não do Git). Gerada com `pnpm timeline`.
+      Só entram marcos confirmados na fonte primária; a tabela completa, com
+      os documentos, está em docs/TIMELINE.md.
+    -->
+    <style>
+    :root {
+      --verde: #00e02a;
+      --grafite: #3d4d57;
+      --escuro: #1f2f38;
+      --cinza: #5d6b74;
+      --claro: #8e9aa1;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    html,
+    body {
+      width: 1280px;
+      background: transparent;
+    }
+    .quadro {
+      position: relative;
+      width: 1280px;
+      overflow: hidden;
+      border-radius: 24px;
+      font-family: Poppins, system-ui, sans-serif;
+      background:
+        radial-gradient(
+          circle at 1px 1px,
+          rgb(61 77 87 / 14%) 1.2px,
+          transparent 0
+        )
+        0 0 / 22px 22px,
+        linear-gradient(160deg, #f6f9f7 0%, #edf2f0 60%, #e6ecea 100%);
+    }
+    .topo {
+      position: relative;
+      height: 168px;
+    }
+    .logo {
+      position: absolute;
+      left: 40px;
+      top: 26px;
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: var(--verde);
+    }
+    .logo span {
+      color: #b9c3c8;
+      font-weight: 600;
+    }
+    .handle {
+      position: absolute;
+      right: 40px;
+      top: 34px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: var(--claro);
+    }
+    .titulo {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 30px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 54px;
+      letter-spacing: 1px;
+      color: var(--grafite);
+    }
+    .titulo i {
+      font-style: normal;
+      color: var(--verde);
+    }
+    .faixa {
+      position: absolute;
+      left: 50%;
+      top: 112px;
+      transform: translateX(-50%);
+      background: var(--verde);
+      color: var(--escuro);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 4px;
+      padding: 8px 36px;
+      white-space: nowrap;
+    }
+    .faixas {
+      position: relative;
+    }
+    .raia {
+      position: relative;
+      border-top: 1px solid rgb(61 77 87 / 10%);
+    }
+    .nome-da-raia {
+      position: absolute;
+      left: 28px;
+      width: 160px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pilula {
+      align-self: flex-start;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .classe {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--cinza);
+      white-space: nowrap;
+    }
+    .classe.roadmap {
+      color: var(--claro);
+      font-style: italic;
+    }
+    .linha {
+      position: absolute;
+      height: 3px;
+      border-radius: 2px;
+      opacity: 0.35;
+    }
+    .periodo {
+      position: absolute;
+      height: 9px;
+      border-radius: 5px;
+      transform: translateY(-50%);
+    }
+    .ponto {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 6px rgb(31 47 56 / 25%);
+    }
+    .haste {
+      position: absolute;
+      width: 2px;
+      transform: translateX(-50%);
+      opacity: 0.5;
+    }
+    .marco {
+      position: absolute;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1.2;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .marco b {
+      display: block;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .marco span {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--escuro);
+    }
+    .marco.destaque {
+      color: #fff;
+      box-shadow: 0 6px 14px rgb(31 47 56 / 22%);
+    }
+    .marco.destaque span {
+      color: #fff;
+    }
+    .eixo {
+      position: relative;
+      height: 46px;
+      border-top: 2px solid var(--grafite);
+    }
+    .ano {
+      position: absolute;
+      top: 8px;
+      transform: translateX(-50%);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--grafite);
+    }
+    .grade {
+      position: absolute;
+      top: 0;
+      width: 1px;
+      background: rgb(61 77 87 / 12%);
+    }
+    .compressao {
+      position: absolute;
+      top: 0;
+      background: rgb(61 77 87 / 5%);
+    }
+    .nota-compressao {
+      position: absolute;
+      top: 26px;
+      transform: translateX(-50%);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--claro);
+      white-space: nowrap;
+    }
+    .hoje {
+      position: absolute;
+      top: 0;
+      width: 0;
+      border-left: 2px dashed var(--verde);
+    }
+    .hoje-rotulo {
+      position: absolute;
+      transform: translateX(-50%);
+      background: var(--verde);
+      color: var(--escuro);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .base {
+      height: 62px;
+      background: var(--escuro);
+      border-top: 3px solid var(--verde);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .base b {
+      color: var(--verde);
+      font-weight: 800;
+    }
+    </style>
+  </head>
+  <body data-pendente>
+    <div class="quadro">
+      <div class="topo">
+        <div class="logo"><span>{</span> DEVIX <span>}</span></div>
+        <div class="handle">@DEVIX-TECNOLOGIA</div>
+        <h1 class="titulo">THE RULES CHANGE<i>.</i></h1>
+        <div class="faixa">
+          WHO CHANGED THE DATA YOUR CODE VALIDATES · 1942–2026
+        </div>
+      </div>
+      <div class="faixas" id="faixas"></div>
+      <div class="base">
+        <span><b>8</b> currencies in 52 years</span>
+        <span><b>ABC-1234 → ABC1D23</b></span>
+        <span><b>9th</b> mobile digit</span>
+        <span><b>A–Z</b> in the CNPJ</span>
+        <span>sources: <b>docs/TIMELINE.md</b></span>
+      </div>
+    </div>
+
+    <script>
+      // Escala em dois trechos: 1940–1985 comprimido, 1985–2028 com mais espaço,
+      // porque a maior parte das mudanças é de 1986 para cá.
+      const ESQUERDA = 214
+      const DIREITA = 1250
+      const QUEBRA = 1985
+      const FRACAO_ANTES = 0.28
+      function x(ano) {
+        const largura = DIREITA - ESQUERDA
+        if (ano <= QUEBRA) {
+          return ESQUERDA + ((ano - 1940) / (QUEBRA - 1940)) * FRACAO_ANTES * largura
+        }
+        return (
+          ESQUERDA +
+          FRACAO_ANTES * largura +
+          ((ano - QUEBRA) / (2028 - QUEBRA)) * (1 - FRACAO_ANTES) * largura
+        )
+      }
+
+      // Só marcos confirmados na fonte primária (docs/TIMELINE.md).
+      const raias = [
+        {
+          nome: 'CPF',
+          classe: 'CpfCnpj · /br',
+          cor: '#2f6fd6',
+          marcos: [
+            [1965.91, '1965', 'Register of individuals'],
+            [1968.99, '1968', 'CPF created'],
+            [2022.15, '2022', 'CPF = ID-card number'],
+            [2023.03, '2023', 'CPF: single public ID'],
+          ],
+        },
+        {
+          nome: 'CNPJ',
+          classe: 'CpfCnpj · /br',
+          cor: '#00a91f',
+          marcos: [
+            [1964.91, '1964', 'CGC, the ancestor'],
+            [1998.5, '1998', 'CNPJ replaces CGC'],
+            [2024.79, 'Oct 2024', 'Letters announced'],
+            [2026.58, 'Jul 2026', 'First CNPJ with letters', true],
+          ],
+        },
+        {
+          nome: 'Vehicle plate',
+          classe: 'PlacaVeiculo · /br',
+          cor: '#e07a1f',
+          periodos: [[2018.18, 2020.08]],
+          marcos: [
+            [1990.14, '1990', 'ABC-1234'],
+            [2007.2, '2007', 'AAA-1111 by rule'],
+            [2018.18, '2018', 'Mercosul ABC1D23'],
+            [2022.5, '2022', 'Res. 969 + colors', true],
+          ],
+        },
+        {
+          nome: 'Phone',
+          classe: 'Telefone',
+          cor: '#8a4fd1',
+          periodos: [[2012.83, 2016.85]],
+          marcos: [
+            [2010.95, '2010', 'Ninth digit ordered'],
+            [2014.84, '2012–2016', 'Ninth digit, area by area'],
+          ],
+        },
+        {
+          nome: 'Money',
+          classe: 'roadmap',
+          cor: '#b8860b',
+          marcos: [
+            [1942.83, '1942', 'Cr$'],
+            [1967.12, '1967', 'NCr$'],
+            [1970.37, '1970', 'Cr$'],
+            [1986.16, '1986', 'Cz$'],
+            [1989.04, '1989', 'NCz$'],
+            [1990.2, '1990', 'Cr$'],
+            [1993.58, '1993', 'CR$'],
+            [1994.5, '1994', 'R$', true],
+          ],
+        },
+        {
+          nome: 'Base64',
+          classe: 'ImagemBase64',
+          cor: '#0e8fa3',
+          marcos: [
+            [1992.45, '1992', 'RFC 1341 (MIME)'],
+            [1996.87, '1996', 'RFC 2045'],
+            [1998.6, '1998', 'RFC 2397 data: URI'],
+            [2006.79, '2006', 'RFC 4648'],
+          ],
+        },
+        {
+          nome: 'E-mail',
+          classe: 'roadmap',
+          cor: '#d64545',
+          marcos: [
+            [1982.6, '1982', 'RFC 822'],
+            [2001.3, '2001', 'RFC 2822'],
+            [2008.79, '2008', 'RFC 5322'],
+            [2012.1, '2012', 'RFC 6530 Unicode'],
+          ],
+        },
+      ]
+
+      const ALTURA_DA_LINHA = 46
+      const FOLGA = 14
+      const ORDEM_DAS_LINHAS = [-1, 1, -2, 2, -3, 3]
+
+      function elemento(pai, classe, estilo = {}, html = '') {
+        const el = document.createElement('div')
+        el.className = classe
+        Object.assign(el.style, estilo)
+        el.innerHTML = html
+        pai.appendChild(el)
+        return el
+      }
+
+      function desenha() {
+        const faixas = document.getElementById('faixas')
+        let topo = 0
+
+        for (const raia of raias) {
+          const el = elemento(faixas, 'raia')
+          // Mede os rótulos e escolhe uma linha para cada um, sem sobrepor.
+          const fimDaLinha = new Map()
+          const rotulos = raia.marcos.map(([ano, quando, texto, destaque]) => {
+            const r = elemento(
+              el,
+              'marco' + (destaque ? ' destaque' : ''),
+              destaque ? { background: raia.cor } : { color: raia.cor },
+              `<b>${quando}</b><span>${texto}</span>`
+            )
+            const largura = r.offsetWidth
+            let inicio = x(ano) - largura / 2
+            inicio = Math.max(ESQUERDA - 10, Math.min(inicio, DIREITA + 20 - largura))
+            const linha = ORDEM_DAS_LINHAS.find(
+              (l) => (fimDaLinha.get(l) ?? -Infinity) + 10 < inicio
+            )
+            fimDaLinha.set(linha, inicio + largura)
+            return { r, ano, inicio, linha, altura: r.offsetHeight }
+          })
+          const acima = Math.max(0, ...rotulos.map((r) => -r.linha))
+          const abaixo = Math.max(0, ...rotulos.map((r) => r.linha))
+          const centro = FOLGA + acima * ALTURA_DA_LINHA + 8
+          const altura = centro + 8 + abaixo * ALTURA_DA_LINHA + FOLGA
+          el.style.height = `${altura}px`
+
+          elemento(
+            el,
+            'nome-da-raia',
+            { top: `${centro}px` },
+            `<span class="pilula" style="background:${raia.cor}">${raia.nome}</span>` +
+              `<span class="classe${raia.classe === 'roadmap' ? ' roadmap' : ''}">${raia.classe}</span>`
+          )
+          elemento(el, 'linha', {
+            left: `${ESQUERDA - 10}px`,
+            width: `${DIREITA - ESQUERDA + 20}px`,
+            top: `${centro - 1}px`,
+            background: raia.cor,
+          })
+          for (const [de, ate] of raia.periodos ?? []) {
+            elemento(el, 'periodo', {
+              left: `${x(de)}px`,
+              width: `${x(ate) - x(de)}px`,
+              top: `${centro + 0.5}px`,
+              background: raia.cor,
+            })
+          }
+          for (const { r, ano, inicio, linha, altura: h } of rotulos) {
+            const nivel = Math.abs(linha)
+            const deslocamento = 12 + (nivel - 1) * ALTURA_DA_LINHA
+            const topoDoRotulo =
+              linha < 0 ? centro - deslocamento - h : centro + deslocamento
+            r.style.left = `${inicio}px`
+            r.style.top = `${topoDoRotulo}px`
+            elemento(el, 'haste', {
+              left: `${x(ano)}px`,
+              top: `${linha < 0 ? topoDoRotulo + h : centro}px`,
+              height: `${linha < 0 ? centro - topoDoRotulo - h : topoDoRotulo - centro}px`,
+              background: raia.cor,
+            })
+            elemento(el, 'ponto', {
+              left: `${x(ano)}px`,
+              top: `${centro}px`,
+              background: raia.cor,
+            })
+          }
+          topo += altura
+        }
+
+        // Eixo, grade, trecho comprimido e "hoje".
+        const eixo = elemento(faixas, 'eixo')
+        for (const ano of [1940, 1960, 1980, 1990, 2000, 2010, 2020]) {
+          elemento(eixo, 'ano', { left: `${x(ano)}px` }, String(ano))
+          elemento(faixas, 'grade', { left: `${x(ano)}px`, height: `${topo}px` })
+        }
+        elemento(faixas, 'compressao', {
+          left: `${ESQUERDA - 10}px`,
+          width: `${x(QUEBRA) - ESQUERDA + 10}px`,
+          height: `${topo + 46}px`,
+        })
+        elemento(
+          eixo,
+          'nota-compressao',
+          { left: `${(ESQUERDA + x(QUEBRA)) / 2}px` },
+          'compressed scale before 1985'
+        )
+        const hoje = 2026.92
+        elemento(faixas, 'hoje', { left: `${x(hoje)}px`, height: `${topo}px` })
+        elemento(eixo, 'hoje-rotulo', { left: `${x(hoje)}px`, top: '8px' }, 'Dec 2026')
+
+        document.body.removeAttribute('data-pendente')
+      }
+
+      document.fonts.ready.then(desenha)
+    </script>
+  </body>
+</html>

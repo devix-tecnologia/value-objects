@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,25 +88,25 @@
       color: var(--escuro);
       font-weight: 700;
       font-size: 14px;
-      letter-spacing: 5px;
-      padding: 8px 40px;
+      letter-spacing: 4px;
+      padding: 8px 36px;
       white-space: nowrap;
     }
     .mesa {
       position: absolute;
       left: 0;
       right: 0;
-      top: 182px;
-      height: 160px;
+      top: 160px;
+      height: 176px;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-end;
       gap: 22px;
     }
     .cartao {
       position: relative;
-      width: 202px;
-      height: 138px;
+      width: 200px;
+      height: 126px;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
@@ -122,8 +122,8 @@
     }
     .nome {
       font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 1px;
+      font-size: 17px;
+      letter-spacing: 0.3px;
     }
     .valor {
       font-weight: 600;
@@ -189,6 +189,42 @@
     .selo b {
       color: var(--verde);
     }
+    .grupo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .grupo-cartoes {
+      display: flex;
+      gap: 22px;
+    }
+    .rotulo {
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: var(--grafite);
+      white-space: nowrap;
+    }
+    .rotulo code {
+      font-family: inherit;
+      color: var(--escuro);
+      background: rgb(0 224 42 / 22%);
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+    .divisor {
+      width: 2px;
+      height: 150px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #b9c3c8 0 6px,
+        transparent 6px 12px
+      );
+      margin: 0 10px;
+      align-self: flex-end;
+    }
     .base {
       position: absolute;
       left: 0;
@@ -200,10 +236,10 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 40px;
+      gap: 36px;
       color: #fff;
       font-weight: 700;
-      font-size: 22px;
+      font-size: 21px;
       letter-spacing: 1px;
     }
     .base b {
@@ -216,106 +252,115 @@
       <div class="logo"><span>{</span> DEVIX <span>}</span></div>
       <div class="handle">@DEVIX-TECNOLOGIA</div>
       <h1 class="titulo">VALUE-OBJECTS<i>.</i></h1>
-      <div class="faixa">OBJETOS DE VALOR BRASILEIROS, VALIDADOS E FORMATADOS</div>
+      <div class="faixa">VALUE OBJECTS FOR TYPESCRIPT · VALIDATED, FORMATTED, TYPED</div>
 
       <div class="mesa">
-        <div class="cartao escuro">
-          <span class="check"></span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <circle cx="9" cy="11" r="2.5" />
-            <path d="M5.5 16c.8-1.5 2-2.2 3.5-2.2s2.7.7 3.5 2.2" />
-            <path d="M15 10h3M15 13h3" />
-          </svg>
-          <span class="nome">CPF</span>
-          <span class="valor">529.982.247-25</span>
+        <div class="grupo">
+          <span class="rotulo">UNIVERSAL · <code>value-objects</code></span>
+          <div class="grupo-cartoes">
+            <div class="cartao medio">
+              <span class="check"></span>
+              <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="7" y="2" width="10" height="20" rx="2" />
+              <path d="M11 18h2" />
+            </svg>
+              <span class="nome">Phone</span>
+              <span class="valor">+55 27 97645-5555</span>
+            </div>
+            <div class="cartao escuro">
+              <span class="check"></span>
+              <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-5-5L5 21" />
+            </svg>
+              <span class="nome">Base64Image</span>
+              <span class="valor">PNG · JPEG · WEBP…</span>
+            </div>
+            <div class="cartao medio">
+              <span class="check"></span>
+              <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
+              <path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2" />
+            </svg>
+              <span class="nome">Measure</span>
+              <span class="valor">10 L → 10000 mL</span>
+            </div>
+          </div>
         </div>
-        <div class="cartao verde">
-          <span class="check"></span>
-          <span class="selo"><b>A–Z</b> 2026</span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M4 21V7l6-4v18" />
-            <path d="M10 21V9h10v12" />
-            <path d="M3 21h18M13 13h4M13 17h4" />
-          </svg>
-          <span class="nome">CNPJ ALFANUMÉRICO</span>
-          <span class="valor">12.ABC.345/01DE-35</span>
-        </div>
-        <div class="cartao medio">
-          <span class="check"></span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <rect x="7" y="2" width="10" height="20" rx="2" />
-            <path d="M11 18h2" />
-          </svg>
-          <span class="nome">TELEFONE</span>
-          <span class="valor">+55 27 97645-5555</span>
-        </div>
-        <div class="cartao escuro">
-          <span class="check"></span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <rect x="2" y="6" width="20" height="12" rx="2" />
-            <path d="M2 9.5h20" />
-            <path d="M6 14h3M11 14h2M15 14h3" />
-          </svg>
-          <span class="nome">PLACA</span>
-          <span class="valor">ABC-1D23 · ABC-1234</span>
-        </div>
-        <div class="cartao medio">
-          <span class="check"></span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <rect x="3" y="3" width="18" height="18" rx="2" />
-            <circle cx="9" cy="9" r="2" />
-            <path d="m21 15-5-5L5 21" />
-          </svg>
-          <span class="nome">IMAGEM BASE64</span>
-          <span class="valor">PNG · JPEG · WEBP…</span>
+        <span class="divisor"></span>
+        <div class="grupo">
+          <span class="rotulo">FIRST-CLASS BRAZILIAN SUPPORT · <code>value-objects/br</code></span>
+          <div class="grupo-cartoes">
+            <div class="cartao verde">
+              <span class="check"></span>
+              <span class="selo"><b>A–Z</b> CNPJ 2026</span>
+              <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 21V7l6-4v18" />
+              <path d="M10 21V9h10v12" />
+              <path d="M3 21h18M13 13h4M13 17h4" />
+            </svg>
+              <span class="nome">CpfCnpj</span>
+              <span class="valor">12.ABC.345/01DE-35</span>
+            </div>
+            <div class="cartao escuro">
+              <span class="check"></span>
+              <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+              <path d="M2 9.5h20" />
+              <path d="M6 14h3M11 14h2M15 14h3" />
+            </svg>
+              <span class="nome">PlacaVeiculo</span>
+              <span class="valor">ABC1D23 · ABC-1234</span>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="base">
-        <span><b>#</b>cpf</span><span><b>#</b>cnpj-alfanumérico</span
-        ><span><b>#</b>telefone</span><span><b>#</b>placa-mercosul</span
-        ><span><b>#</b>typescript</span>
+        <span><b>#</b>typescript</span><span><b>#</b>zero-dependencies</span
+        ><span><b>#</b>esm+cjs</span><span><b>#</b>alphanumeric-cnpj</span
+        ><span><b>#</b>mercosul-plate</span>
       </div>
     </div>
   </body>
