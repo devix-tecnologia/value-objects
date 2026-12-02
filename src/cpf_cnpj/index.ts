@@ -172,10 +172,13 @@ class CpfCnpj implements IBaseClassNumbers {
     return mod < 2 ? 0 : 11 - mod
   }
 
+  /**
+   * Valor do caractere no cálculo do DV do CNPJ: código ASCII menos 48
+   * (0 = 0, 9 = 9, A = 17, Z = 42), segundo a Receita Federal (CNPJ alfanumérico,
+   * pergunta 14) e o Serpro (Cálculo dos dígitos verificadores de CNPJ alfanumérico).
+   */
   private static charToValue(char: string): number {
-    const n = parseInt(char, 10)
-    if (!isNaN(n)) return n
-    return char.charCodeAt(0) - 55
+    return char.charCodeAt(0) - 48
   }
 
   private static CnpjVerifierDigits(doc_ident: string): number {
