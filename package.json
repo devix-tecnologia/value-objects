@@ -25,8 +25,8 @@
     "test:pacote": "vitest run --config vitest.pacote.config.ts",
     "clean": "rm -rf ./dist",
     "build": "pnpm clean && pnpm build:esm && pnpm build:cjs",
-    "build:esm": "tsc -p ./tsconfig.esm.json && mv dist/esm/index.js dist/esm/index.mjs",
-    "build:cjs": "tsc -p ./tsconfig.cjs.json",
+    "build:esm": "node node_modules/typescript-native/bin/tsc -p ./tsconfig.esm.json && mv dist/esm/index.js dist/esm/index.mjs",
+    "build:cjs": "node node_modules/typescript-native/bin/tsc -p ./tsconfig.cjs.json",
     "postbuild": "node ./scripts/prepare-package-json",
     "prepack": "pnpm build",
     "semantic-release": "semantic-release",
@@ -61,6 +61,7 @@
     "semantic-release": "^25.0.5",
     "taskin": "^3.0.3",
     "typescript": "^6.0.3",
+    "typescript-native": "npm:typescript@^7.0.2",
     "vitest": "^5.1.2"
   },
   "exports": {
