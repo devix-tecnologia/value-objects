@@ -58,7 +58,7 @@
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "prettier": "^3.10.1",
-    "semantic-release": "^25.0.5",
+    "semantic-release": "^26.0.1",
     "taskin": "^3.0.3",
     "typescript": "^6.0.3",
     "typescript-native": "npm:typescript@^7.0.2",
