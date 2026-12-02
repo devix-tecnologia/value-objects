@@ -7,8 +7,6 @@
 
 # @devix-tecnologia/value-objects
 
-Robust library for manipulation and validation of value objects in JavaScript/TypeScript. Provides utility classes for common data such as phone numbers, documents, and base64 images, ensuring consistent validation and formatting.
-
 Brazilian value objects, validated and formatted: CPF and CNPJ (including the alphanumeric CNPJ that the Receita Federal adopts in 2026), phone numbers, vehicle plates (old and Mercosul) and base64 images. No runtime dependencies; ESM and CommonJS, with types.
 
 ## Quick start
@@ -18,60 +16,36 @@ pnpm add @devix-tecnologia/value-objects   # or: npm i @devix-tecnologia/value-o
 ```
 
 ```typescript
-import { CpfCnpj, Telefone, PlacaVeiculo, ImagemBase64 } from '@devix-tecnologia/value-objects'
+import {
+  CpfCnpj,
+  Telefone,
+  PlacaVeiculo,
+  ImagemBase64,
+} from '@devix-tecnologia/value-objects'
 
-new CpfCnpj('52998224725').formatted         // '529.982.247-25'
-new CpfCnpj('12ABC34501DE35').isValid()      // true (alphanumeric CNPJ)
-new Telefone('27 97645-5555').formatted      // '+55 27 97645-5555'
-new PlacaVeiculo('abc1d23').formatted        // 'ABC1D23' (format: 'MERCOSUL')
-new ImagemBase64(dataUri).format             // 'PNG', 'JPEG', 'WEBP'…
+new CpfCnpj('52998224725').formatted // '529.982.247-25'
+new CpfCnpj('12ABC34501DE35').isValid() // true (alphanumeric CNPJ)
+new Telefone('27 97645-5555').formatted // '+55 27 97645-5555'
+new PlacaVeiculo('abc1d23').formatted // 'ABC1D23' (format: 'MERCOSUL')
+new ImagemBase64(dataUri).format // 'PNG', 'JPEG', 'WEBP'…
 ```
 
-## Table of Contents
-- [Quick start](#quick-start)
-- [Installation](#installation)
-- [Requirements](#requirements)
-- [Import](#import)
-- [Available Value Objects](#available-value-objects)
-- [Usage Examples](#usage-examples)
-- [To Do](#to-do)
-- [Contributing](#contributing)
-- [License](#license)
+Requires Node.js 22 or later. The types work with TypeScript 4.7 or later.
 
-## Installation
+## Value objects
 
-```bash
-npm i @devix-tecnologia/value-objects
-```
+Every value object has `isValid()`, `formatted`, `toJSON()`, `toString()` and `equals()`. The class names are in Portuguese, as the domain is Brazilian.
 
-## Requirements
-- Node.js >= 22 (Node.js 22 or higher recommended)
-- TypeScript >= 4.5 (optional, for typing)
+| Class          | What it holds                                                      | Details                                            |
+| -------------- | ------------------------------------------------------------------ | -------------------------------------------------- |
+| `CpfCnpj`      | CPF or CNPJ, numeric or alphanumeric                               | [src/cpf_cnpj](./src/cpf_cnpj/README.md)           |
+| `Telefone`     | Phone number, with country code and Brazilian area code (DDD)      | [src/telefone](./src/telefone/README.md)           |
+| `PlacaVeiculo` | Vehicle plate, old (`ABC-1234`) or Mercosul (`ABC1D23`)            | [src/placa_veiculo](./src/placa_veiculo/README.md) |
+| `ImagemBase64` | Base64 image or data URI, with the format read from the file bytes | [src/imagem_base64](./src/imagem_base64/README.md) |
 
-## Import
+### CpfCnpj
 
 ```typescript
-import { ClassName } from '@devix-tecnologia/value-objects'
-```
-
-## Available Value Objects
-
-- [Phone](./src/telefone/README.md): Manipulates and validates phone numbers, supporting Brazilian DDD and country codes.
-- [CPF/CNPJ](./src/cpf_cnpj/README.md): Validates and formats CPF and CNPJ documents, including alphanumeric CNPJ (Receita Federal 2026).
-- [Base64Image](./src/imagem_base64/README.md): Manages and validates base64-encoded images, with automatic format detection.
-- [Vehicle Plate](./src/placa_veiculo/README.md): Validates and formats Brazilian vehicle plates, supporting both old (ABC1234) and Mercosul (ABC1D23) formats.
-
-## Usage Examples
-
-```typescript
-import { Telefone, CpfCnpj, ImagemBase64, PlacaVeiculo } from '@devix-tecnologia/value-objects'
-
-// Telefone
-const tel = new Telefone('+55 11 91234-5678')
-tel.isValid() // true
-tel.formatted // '+55 11 91234-5678'
-
-// CPF/CNPJ (inclusive o CNPJ alfanumérico da Receita Federal, 2026)
 const cpf = new CpfCnpj('529.982.247-25')
 cpf.isValid() // true
 cpf.formatted // '529.982.247-25'
@@ -79,37 +53,71 @@ cpf.formatted // '529.982.247-25'
 const cnpj = new CpfCnpj('12ABC34501DE35')
 cnpj.isValid() // true
 cnpj.formatted // '12.ABC.345/01DE-35'
+```
 
-// ImagemBase64 (detecta o formato pelos bytes do arquivo)
-const img = new ImagemBase64(base64String)
-img.isValid() // true
-img.format // 'PNG', 'JPEG', 'WEBP'…
+### Telefone
 
-// PlacaVeiculo
+```typescript
+const tel = new Telefone('+55 11 91234-5678')
+tel.isValid() // true
+tel.formatted // '+55 11 91234-5678'
+
+new Telefone({ countryCode: '55', areaCode: '27', phoneNum: '97643-0476' })
+  .formatted // '+55 27 97643-0476'
+```
+
+### PlacaVeiculo
+
+```typescript
 const placa = new PlacaVeiculo('ABC1234')
 placa.isValid() // true
 placa.formatted // 'ABC-1234'
-placa.format // 'ANTIGA' (ou 'MERCOSUL')
+placa.format // 'ANTIGA' ('MERCOSUL' for ABC1D23)
 ```
 
-## To Do
-- Address
-- Email
-- Name (Individual)
-- Money
-- ZIP Code
+### ImagemBase64
+
+```typescript
+const img = new ImagemBase64(base64String)
+img.isValid() // true
+img.format // 'PNG', 'JPEG', 'WEBP'…
+```
+
+## Invalid values
+
+- `CpfCnpj`, `PlacaVeiculo` and `ImagemBase64` accept any input in the constructor; `isValid()` tells whether it is valid.
+- `Telefone` throws in the constructor when it cannot read a phone number from the string; pass an object (`{ countryCode, areaCode, phoneNum }`) to build one field by field.
+- `formatted`, `unformatted` and `isValid({ raiseException: true })` throw an `Error` when the value is invalid. Check `isValid()` first when the input comes from a user.
+
+```typescript
+const doc = new CpfCnpj(input)
+if (doc.isValid()) save(doc.formatted)
+```
+
+## Rules and sources
+
+Each rule follows the official source, cited in the tests:
+
+| Value object  | Rule                                                                              | Source                                                                                                                                                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CPF           | Check digits by modulo 11; sequences of a repeated digit are refused              | Receita Federal                                                                                                                                                                                                                          |
+| CNPJ          | Alphanumeric: each character is worth its ASCII code minus 48, then modulo 11     | [Receita Federal FAQ](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf) and [Serpro](https://serpro.gov.br/menu/noticias/videos/calculodvcnpjalfanaumerico.pdf) |
+| Phone         | Brazilian area codes (DDD); subscriber number with 8 digits, or 9 starting with 9 | Anatel, Resolutions 553/2010 and 749/2022                                                                                                                                                                                                |
+| Vehicle plate | Mercosul plate without hyphen (`ABC1D23`); old plate `ABC-1234`                   | Contran, Resolution 780/2019                                                                                                                                                                                                             |
+| Base64 image  | Format by the file signature (magic bytes); data URI as in RFC 2397               | WHATWG MIME Sniffing and each format's specification                                                                                                                                                                                     |
+
+## Changelog
+
+The changes of each version are in the [GitHub releases](https://github.com/devix-tecnologia/value-objects/releases). Versions before 2.6.1 are deprecated on npm: upgrade to the latest 2.x.
+
+## Roadmap
+
+Planned value objects: address, email, person name, money and ZIP code (CEP). Ideas and help are welcome in the [issues](https://github.com/devix-tecnologia/value-objects/issues).
 
 ## Contributing
-Contributions are welcome! To contribute:
-1. Fork this repository
-2. Create a branch with your feature/fix
-3. Submit a Pull Request
 
-See the CONTRIBUTING.md file for more details.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md): fork, create a branch, add tests and open a pull request.
 
 ## License
-This project is licensed under the MIT License. See the LICENSE file for more information.
 
----
-
-> **Note:** The `Base64Image` component has been included in the list of value objects, with a link to specific documentation and a description aligned with the standard of the other components.
+MIT. See [LICENSE](LICENSE).
