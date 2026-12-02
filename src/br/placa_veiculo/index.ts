@@ -13,10 +13,15 @@ type PlateFormat = 'ANTIGA' | 'MERCOSUL' | 'INVALID'
  * cores, de outra resolução, que não está implementada: nela a categoria só
  * existe quando o uso é informado, e as cores da categoria continuam sendo as
  * da PIV.
+ *
+ * Os nomes da API (membros, opções, tipos e constantes) estão em inglês, como
+ * no resto do pacote; os valores (`'particular'`, `'aluguel'`, `'vermelha'`,
+ * `'branca'`, os grupos `'comercial'`, `'colecao'`...) ficam em português,
+ * porque são os termos da Resolução.
  */
 
 /** Usos do veículo da Tabela III da Resolução Contran nº 969/2022. */
-const USOS_DO_VEICULO = Object.freeze([
+const VEHICLE_USES = Object.freeze([
   // Particular
   'particular',
   // Comercial
@@ -39,10 +44,10 @@ const USOS_DO_VEICULO = Object.freeze([
   'colecao-nacional',
 ] as const)
 
-type UsoDoVeiculo = (typeof USOS_DO_VEICULO)[number]
+type VehicleUse = (typeof VEHICLE_USES)[number]
 
 /** Cores dos caracteres da Tabela III da Resolução Contran nº 969/2022. */
-const CORES_DOS_CARACTERES = Object.freeze([
+const CHARACTER_COLORS = Object.freeze([
   'preta',
   'vermelha',
   'azul',
@@ -52,114 +57,115 @@ const CORES_DOS_CARACTERES = Object.freeze([
   'prata',
 ] as const)
 
-type CorDosCaracteres = (typeof CORES_DOS_CARACTERES)[number]
+type CharacterColor = (typeof CHARACTER_COLORS)[number]
 
-type CorDoFundo = 'branca' | 'preta'
+type BackgroundColor = 'branca' | 'preta'
 
 /** Particular: caracteres pretos, fundo branco. */
-type CategoriaParticular = {
-  grupo: 'particular'
-  uso: 'particular'
-  caracteres: 'preta'
-  fundo: 'branca'
+type ParticularCategory = {
+  group: 'particular'
+  use: 'particular'
+  characters: 'preta'
+  background: 'branca'
 }
 
 /**
  * Comercial (aluguel e aprendizagem): caracteres vermelhos, fundo branco.
- * `uso` fica `undefined` quando a categoria veio da cor.
+ * `use` fica `undefined` quando a categoria veio da cor.
  */
-type CategoriaComercial = {
-  grupo: 'comercial'
-  uso: 'aluguel' | 'aprendizagem' | undefined
-  caracteres: 'vermelha'
-  fundo: 'branca'
+type CommercialCategory = {
+  group: 'comercial'
+  use: 'aluguel' | 'aprendizagem' | undefined
+  characters: 'vermelha'
+  background: 'branca'
 }
 
 /**
  * Oficial e representação: caracteres azuis, fundo branco.
- * `uso` fica `undefined` quando a categoria veio da cor.
+ * `use` fica `undefined` quando a categoria veio da cor.
  */
-type CategoriaOficial = {
-  grupo: 'oficial'
-  uso: 'oficial' | 'representacao' | undefined
-  caracteres: 'azul'
-  fundo: 'branca'
+type OfficialCategory = {
+  group: 'oficial'
+  use: 'oficial' | 'representacao' | undefined
+  characters: 'azul'
+  background: 'branca'
 }
 
 /**
  * Missão diplomática, corpo consular, corpo diplomático, organismo consular
  * e/ou internacional e acordo de cooperação internacional: caracteres
- * dourados, fundo branco. `uso` fica `undefined` quando a categoria veio da cor.
+ * dourados, fundo branco. `use` fica `undefined` quando a categoria veio da cor.
  */
-type CategoriaDiplomatica = {
-  grupo: 'diplomatico'
-  uso:
+type DiplomaticCategory = {
+  group: 'diplomatico'
+  use:
     | 'missao-diplomatica'
     | 'corpo-consular'
     | 'corpo-diplomatico'
     | 'organismo-consular-ou-internacional'
     | 'acordo-de-cooperacao-internacional'
     | undefined
-  caracteres: 'dourada'
-  fundo: 'branca'
+  characters: 'dourada'
+  background: 'branca'
 }
 
 /**
  * Especiais (experiência e fabricantes de veículos, peças e implementos):
- * caracteres verdes, fundo branco. `uso` fica `undefined` quando a categoria
+ * caracteres verdes, fundo branco. `use` fica `undefined` quando a categoria
  * veio da cor.
  */
-type CategoriaEspecial = {
-  grupo: 'especial'
-  uso: 'experiencia' | 'fabricante' | undefined
-  caracteres: 'verde'
-  fundo: 'branca'
+type SpecialCategory = {
+  group: 'especial'
+  use: 'experiencia' | 'fabricante' | undefined
+  characters: 'verde'
+  background: 'branca'
 }
 
 /** Coleção, uso no âmbito do Mercosul: caracteres cinza, fundo branco. */
-type CategoriaColecaoMercosul = {
-  grupo: 'colecao'
-  uso: 'colecao-mercosul'
-  caracteres: 'cinza'
-  fundo: 'branca'
+type MercosulCollectionCategory = {
+  group: 'colecao'
+  use: 'colecao-mercosul'
+  characters: 'cinza'
+  background: 'branca'
 }
 
 /** Coleção, uso restrito ao território nacional: caracteres prata, fundo preto. */
-type CategoriaColecaoNacional = {
-  grupo: 'colecao'
-  uso: 'colecao-nacional'
-  caracteres: 'prata'
-  fundo: 'preta'
+type NationalCollectionCategory = {
+  group: 'colecao'
+  use: 'colecao-nacional'
+  characters: 'prata'
+  background: 'preta'
 }
 
-type CategoriaColecao = CategoriaColecaoMercosul | CategoriaColecaoNacional
+type CollectionCategory =
+  MercosulCollectionCategory | NationalCollectionCategory
 
-/** Categoria da placa pelo uso do veículo, discriminada por `grupo`. */
-type CategoriaDaPlaca =
-  | CategoriaParticular
-  | CategoriaComercial
-  | CategoriaOficial
-  | CategoriaDiplomatica
-  | CategoriaEspecial
-  | CategoriaColecao
+/** Categoria da placa pelo uso do veículo, discriminada por `group`. */
+type PlateCategory =
+  | ParticularCategory
+  | CommercialCategory
+  | OfficialCategory
+  | DiplomaticCategory
+  | SpecialCategory
+  | CollectionCategory
 
-type GrupoDaPlaca = CategoriaDaPlaca['grupo']
+type PlateGroup = PlateCategory['group']
 
 /**
  * Informação opcional para a categoria: o uso do veículo OU a cor dos
  * caracteres da placa, nunca os dois.
  */
-type OpcoesDaPlaca =
-  { uso: UsoDoVeiculo; cor?: never } | { cor: CorDosCaracteres; uso?: never }
+type PlateOptions =
+  { use: VehicleUse; color?: never } | { color: CharacterColor; use?: never }
 
-/** A categoria com `uso` trocado por `U`. */
-type ComUso<C, U> = { [K in keyof C]: K extends 'uso' ? U : C[K] }
+/** A categoria com `use` trocado por `U`. */
+type WithUse<C, U> = { [K in keyof C]: K extends 'use' ? U : C[K] }
 
 /** A categoria de um uso, com o próprio uso. */
-type CategoriaDoUso<U extends UsoDoVeiculo> = CategoriaDaPlaca extends infer C
-  ? C extends CategoriaDaPlaca
-    ? U extends C['uso']
-      ? ComUso<C, U>
+type CategoryOfUse<U extends VehicleUse> = PlateCategory extends infer C
+  ? C extends PlateCategory
+    ? U extends C['use']
+      ? WithUse<C, U>
       : never
     : never
   : never
@@ -168,157 +174,155 @@ type CategoriaDoUso<U extends UsoDoVeiculo> = CategoriaDaPlaca extends infer C
  * A categoria de cada cor dos caracteres. Quando a cor serve a mais de um
  * uso, o uso fica `undefined`: a cor não diz qual é.
  */
-type CategoriaDaCor = {
-  preta: CategoriaParticular
-  vermelha: ComUso<CategoriaComercial, undefined>
-  azul: ComUso<CategoriaOficial, undefined>
-  dourada: ComUso<CategoriaDiplomatica, undefined>
-  verde: ComUso<CategoriaEspecial, undefined>
-  cinza: CategoriaColecaoMercosul
-  prata: CategoriaColecaoNacional
+type CategoryOfColor = {
+  preta: ParticularCategory
+  vermelha: WithUse<CommercialCategory, undefined>
+  azul: WithUse<OfficialCategory, undefined>
+  dourada: WithUse<DiplomaticCategory, undefined>
+  verde: WithUse<SpecialCategory, undefined>
+  cinza: MercosulCollectionCategory
+  prata: NationalCollectionCategory
 }
 
 /**
  * A categoria que as opções dão. Pela cor, pode ser `undefined`: a cor só vale
  * para a PIV (Mercosul). Com o uso ou a cor sem literal (a união inteira), dá
- * a união `CategoriaDaPlaca`.
+ * a união `PlateCategory`.
  */
-type CategoriaDasOpcoes<O extends OpcoesDaPlaca | undefined> =
-  O extends undefined
-    ? undefined
-    : O extends { uso: infer U extends UsoDoVeiculo }
-      ? UsoDoVeiculo extends U
-        ? CategoriaDaPlaca
-        : CategoriaDoUso<U>
-      : O extends { cor: infer C extends CorDosCaracteres }
-        ? | (CorDosCaracteres extends C ? CategoriaDaPlaca : CategoriaDaCor[C])
-          | undefined
-        : undefined
+type CategoryOfOptions<O extends PlateOptions | undefined> = O extends undefined
+  ? undefined
+  : O extends { use: infer U extends VehicleUse }
+    ? VehicleUse extends U
+      ? PlateCategory
+      : CategoryOfUse<U>
+    : O extends { color: infer C extends CharacterColor }
+      ? | (CharacterColor extends C ? PlateCategory : CategoryOfColor[C])
+        | undefined
+      : undefined
 
 /** Um campo da categoria, `undefined` quando não há categoria. */
-type CampoDaCategoria<
-  C,
-  K extends keyof CategoriaDaPlaca,
-> = C extends CategoriaDaPlaca ? C[K] : undefined
+type CategoryField<C, K extends keyof PlateCategory> = C extends PlateCategory
+  ? C[K]
+  : undefined
 
-const CATEGORIA_DO_USO: { [U in UsoDoVeiculo]: CategoriaDoUso<U> } = {
+const CATEGORY_OF_USE: { [U in VehicleUse]: CategoryOfUse<U> } = {
   particular: {
-    grupo: 'particular',
-    uso: 'particular',
-    caracteres: 'preta',
-    fundo: 'branca',
+    group: 'particular',
+    use: 'particular',
+    characters: 'preta',
+    background: 'branca',
   },
   aluguel: {
-    grupo: 'comercial',
-    uso: 'aluguel',
-    caracteres: 'vermelha',
-    fundo: 'branca',
+    group: 'comercial',
+    use: 'aluguel',
+    characters: 'vermelha',
+    background: 'branca',
   },
   aprendizagem: {
-    grupo: 'comercial',
-    uso: 'aprendizagem',
-    caracteres: 'vermelha',
-    fundo: 'branca',
+    group: 'comercial',
+    use: 'aprendizagem',
+    characters: 'vermelha',
+    background: 'branca',
   },
   oficial: {
-    grupo: 'oficial',
-    uso: 'oficial',
-    caracteres: 'azul',
-    fundo: 'branca',
+    group: 'oficial',
+    use: 'oficial',
+    characters: 'azul',
+    background: 'branca',
   },
   representacao: {
-    grupo: 'oficial',
-    uso: 'representacao',
-    caracteres: 'azul',
-    fundo: 'branca',
+    group: 'oficial',
+    use: 'representacao',
+    characters: 'azul',
+    background: 'branca',
   },
   'missao-diplomatica': {
-    grupo: 'diplomatico',
-    uso: 'missao-diplomatica',
-    caracteres: 'dourada',
-    fundo: 'branca',
+    group: 'diplomatico',
+    use: 'missao-diplomatica',
+    characters: 'dourada',
+    background: 'branca',
   },
   'corpo-consular': {
-    grupo: 'diplomatico',
-    uso: 'corpo-consular',
-    caracteres: 'dourada',
-    fundo: 'branca',
+    group: 'diplomatico',
+    use: 'corpo-consular',
+    characters: 'dourada',
+    background: 'branca',
   },
   'corpo-diplomatico': {
-    grupo: 'diplomatico',
-    uso: 'corpo-diplomatico',
-    caracteres: 'dourada',
-    fundo: 'branca',
+    group: 'diplomatico',
+    use: 'corpo-diplomatico',
+    characters: 'dourada',
+    background: 'branca',
   },
   'organismo-consular-ou-internacional': {
-    grupo: 'diplomatico',
-    uso: 'organismo-consular-ou-internacional',
-    caracteres: 'dourada',
-    fundo: 'branca',
+    group: 'diplomatico',
+    use: 'organismo-consular-ou-internacional',
+    characters: 'dourada',
+    background: 'branca',
   },
   'acordo-de-cooperacao-internacional': {
-    grupo: 'diplomatico',
-    uso: 'acordo-de-cooperacao-internacional',
-    caracteres: 'dourada',
-    fundo: 'branca',
+    group: 'diplomatico',
+    use: 'acordo-de-cooperacao-internacional',
+    characters: 'dourada',
+    background: 'branca',
   },
   experiencia: {
-    grupo: 'especial',
-    uso: 'experiencia',
-    caracteres: 'verde',
-    fundo: 'branca',
+    group: 'especial',
+    use: 'experiencia',
+    characters: 'verde',
+    background: 'branca',
   },
   fabricante: {
-    grupo: 'especial',
-    uso: 'fabricante',
-    caracteres: 'verde',
-    fundo: 'branca',
+    group: 'especial',
+    use: 'fabricante',
+    characters: 'verde',
+    background: 'branca',
   },
   'colecao-mercosul': {
-    grupo: 'colecao',
-    uso: 'colecao-mercosul',
-    caracteres: 'cinza',
-    fundo: 'branca',
+    group: 'colecao',
+    use: 'colecao-mercosul',
+    characters: 'cinza',
+    background: 'branca',
   },
   'colecao-nacional': {
-    grupo: 'colecao',
-    uso: 'colecao-nacional',
-    caracteres: 'prata',
-    fundo: 'preta',
+    group: 'colecao',
+    use: 'colecao-nacional',
+    characters: 'prata',
+    background: 'preta',
   },
 }
 
-const CATEGORIA_DA_COR: CategoriaDaCor = {
-  preta: CATEGORIA_DO_USO.particular,
+const CATEGORY_OF_COLOR: CategoryOfColor = {
+  preta: CATEGORY_OF_USE.particular,
   vermelha: {
-    grupo: 'comercial',
-    uso: undefined,
-    caracteres: 'vermelha',
-    fundo: 'branca',
+    group: 'comercial',
+    use: undefined,
+    characters: 'vermelha',
+    background: 'branca',
   },
   azul: {
-    grupo: 'oficial',
-    uso: undefined,
-    caracteres: 'azul',
-    fundo: 'branca',
+    group: 'oficial',
+    use: undefined,
+    characters: 'azul',
+    background: 'branca',
   },
   dourada: {
-    grupo: 'diplomatico',
-    uso: undefined,
-    caracteres: 'dourada',
-    fundo: 'branca',
+    group: 'diplomatico',
+    use: undefined,
+    characters: 'dourada',
+    background: 'branca',
   },
   verde: {
-    grupo: 'especial',
-    uso: undefined,
-    caracteres: 'verde',
-    fundo: 'branca',
+    group: 'especial',
+    use: undefined,
+    characters: 'verde',
+    background: 'branca',
   },
-  cinza: CATEGORIA_DO_USO['colecao-mercosul'],
-  prata: CATEGORIA_DO_USO['colecao-nacional'],
+  cinza: CATEGORY_OF_USE['colecao-mercosul'],
+  prata: CATEGORY_OF_USE['colecao-nacional'],
 }
 
-function ehUmDos<T extends string>(
+function isOneOf<T extends string>(
   lista: readonly T[],
   valor: unknown
 ): valor is T {
@@ -335,55 +339,55 @@ function ehUmDos<T extends string>(
  *
  * Opcionalmente recebe o uso do veículo ou a cor dos caracteres e dá a
  * categoria (Resolução Contran nº 969/2022, Anexo I, Tabela III). O tipo da
- * categoria acompanha a opção: `{ uso: 'aluguel' }` dá `grupo: 'comercial'`,
- * `caracteres: 'vermelha'` e `uso: 'aluguel'` no próprio tipo.
+ * categoria acompanha a opção: `{ use: 'aluguel' }` dá `group: 'comercial'`,
+ * `characters: 'vermelha'` e `use: 'aluguel'` no próprio tipo.
  */
 class PlacaVeiculo<
-  O extends OpcoesDaPlaca | undefined = OpcoesDaPlaca | undefined,
+  O extends PlateOptions | undefined = PlateOptions | undefined,
 > implements IBaseClassText {
   private _plate: string
   private _format: PlateFormat
   private _isValid: boolean = false
-  private _categoria: CategoriaDaPlaca | undefined
+  private _category: PlateCategory | undefined
   private static readonly VERSION = '1.0.0'
 
   /**
    * @param plate a placa, com ou sem hífen e espaços
-   * @param opcoes `{ uso }` ou `{ cor }` (dos caracteres), nunca os dois. A cor
+   * @param options `{ use }` ou `{ color }` (dos caracteres), nunca os dois. A cor
    *   só dá categoria na placa Mercosul; o uso dá em qualquer formato.
    * @throws Error quando as opções trazem uso e cor juntos, ou um uso ou uma
    *   cor fora da Tabela III
    */
-  constructor(plate: string, opcoes?: O) {
+  constructor(plate: string, options?: O) {
     const normalized = this.normalizePlate(plate)
     this._plate = normalized
     this._format = this.detectFormat(normalized)
     this._isValid = this._format !== 'INVALID'
-    this._categoria = this.categoriaDasOpcoes(opcoes)
+    this._category = this.categoryOfOptions(options)
   }
 
-  private categoriaDasOpcoes(
-    opcoes: OpcoesDaPlaca | undefined
-  ): CategoriaDaPlaca | undefined {
-    if (opcoes === undefined || opcoes === null) return undefined
+  private categoryOfOptions(
+    options: PlateOptions | undefined
+  ): PlateCategory | undefined {
+    if (options === undefined || options === null) return undefined
 
-    const { uso, cor } = opcoes
-    if (uso !== undefined && cor !== undefined) {
-      throw new Error('Informe o uso do veículo ou a cor da placa, não os dois')
+    const { use, color } = options
+    if (use !== undefined && color !== undefined) {
+      throw new Error('Give the vehicle use or the character color, not both')
     }
-    if (uso !== undefined) {
-      if (!ehUmDos(USOS_DO_VEICULO, uso)) {
-        throw new Error(`Uso do veículo desconhecido: ${String(uso)}`)
+    if (use !== undefined) {
+      if (!isOneOf(VEHICLE_USES, use)) {
+        throw new Error(`Unknown vehicle use: ${String(use)}`)
       }
-      return { ...CATEGORIA_DO_USO[uso] }
+      return { ...CATEGORY_OF_USE[use] }
     }
-    if (cor !== undefined) {
-      if (!ehUmDos(CORES_DOS_CARACTERES, cor)) {
-        throw new Error(`Cor dos caracteres desconhecida: ${String(cor)}`)
+    if (color !== undefined) {
+      if (!isOneOf(CHARACTER_COLORS, color)) {
+        throw new Error(`Unknown character color: ${String(color)}`)
       }
       // As cores da Tabela III são da PIV (Mercosul).
       return this._format === 'MERCOSUL'
-        ? { ...CATEGORIA_DA_COR[cor] }
+        ? { ...CATEGORY_OF_COLOR[color] }
         : undefined
     }
     return undefined
@@ -448,24 +452,18 @@ class PlacaVeiculo<
    * Categoria pelo uso do veículo (Resolução Contran nº 969/2022, Anexo I,
    * Tabela III), ou `undefined` sem uso nem cor. As cores são as da PIV.
    */
-  get categoria(): CategoriaDasOpcoes<O> {
-    return this._categoria as CategoriaDasOpcoes<O>
+  get category(): CategoryOfOptions<O> {
+    return this._category as CategoryOfOptions<O>
   }
 
   /** Grupo da categoria (`particular`, `comercial`...), ou `undefined`. */
-  get grupo(): CampoDaCategoria<CategoriaDasOpcoes<O>, 'grupo'> {
-    return this._categoria?.grupo as CampoDaCategoria<
-      CategoriaDasOpcoes<O>,
-      'grupo'
-    >
+  get group(): CategoryField<CategoryOfOptions<O>, 'group'> {
+    return this._category?.group as CategoryField<CategoryOfOptions<O>, 'group'>
   }
 
   /** Uso do veículo, ou `undefined` sem uso ou quando a cor não o define. */
-  get uso(): CampoDaCategoria<CategoriaDasOpcoes<O>, 'uso'> {
-    return this._categoria?.uso as CampoDaCategoria<
-      CategoriaDasOpcoes<O>,
-      'uso'
-    >
+  get use(): CategoryField<CategoryOfOptions<O>, 'use'> {
+    return this._category?.use as CategoryField<CategoryOfOptions<O>, 'use'>
   }
 
   toJSON(): object {
@@ -476,7 +474,7 @@ class PlacaVeiculo<
       format: this.format,
       isValid: this._isValid,
       version: this.version,
-      ...(this._categoria ? { categoria: { ...this._categoria } } : {}),
+      ...(this._category ? { category: { ...this._category } } : {}),
     }
   }
 
@@ -523,21 +521,21 @@ class PlacaVeiculo<
 
 export {
   PlacaVeiculo,
-  USOS_DO_VEICULO,
-  CORES_DOS_CARACTERES,
+  VEHICLE_USES,
+  CHARACTER_COLORS,
   type PlateFormat,
-  type UsoDoVeiculo,
-  type CorDosCaracteres,
-  type CorDoFundo,
-  type GrupoDaPlaca,
-  type CategoriaDaPlaca,
-  type CategoriaParticular,
-  type CategoriaComercial,
-  type CategoriaOficial,
-  type CategoriaDiplomatica,
-  type CategoriaEspecial,
-  type CategoriaColecao,
-  type CategoriaColecaoMercosul,
-  type CategoriaColecaoNacional,
-  type OpcoesDaPlaca,
+  type VehicleUse,
+  type CharacterColor,
+  type BackgroundColor,
+  type PlateGroup,
+  type PlateCategory,
+  type ParticularCategory,
+  type CommercialCategory,
+  type OfficialCategory,
+  type DiplomaticCategory,
+  type SpecialCategory,
+  type CollectionCategory,
+  type MercosulCollectionCategory,
+  type NationalCollectionCategory,
+  type PlateOptions,
 }
