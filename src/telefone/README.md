@@ -1,24 +1,27 @@
-# Telefone
+# Phone
 
 Phone number with country code and area code. International, with the Brazilian numbering
 plan applied when the country code is 55.
 
 ```typescript
-import { Telefone } from '@devix-tecnologia/value-objects'
+import { Phone } from '@devix-tecnologia/value-objects'
 ```
+
+`Telefone` is the former name and stays as an alias: the same class (`Telefone === Phone`), so
+`import { Telefone }` and `new Telefone(…)` keep working.
 
 ## Usage
 
 ```typescript
 // From a string: every non-digit character is ignored
-new Telefone('27 97643-0476')
-new Telefone('(27) 97643-0476')
-new Telefone('5527 97643-0476')
-new Telefone('+55 27 97643-0476')
-new Telefone('5527976430476')
+new Phone('27 97643-0476')
+new Phone('(27) 97643-0476')
+new Phone('5527 97643-0476')
+new Phone('+55 27 97643-0476')
+new Phone('5527976430476')
 
 // From an object, field by field (any country)
-new Telefone({
+new Phone({
   countryCode: '+1',
   areaCode: '415',
   phoneNum: '555-0123',
@@ -32,7 +35,7 @@ dropped. Any other length throws in the constructor: build those from an object.
 ## Properties and methods
 
 ```typescript
-const tel = new Telefone('27 97643-0476')
+const tel = new Phone('27 97643-0476')
 
 tel.isValid() // true
 tel.isValid({ raiseException: true }) // throws if invalid

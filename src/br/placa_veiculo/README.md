@@ -46,9 +46,11 @@ both: it does not compile) and gives the plate category, following Contran Resol
 969/2022, Annex I, item 1.1/1.1.1 and Table III (DOU of 2022-06-24, Edition 118, Section 1,
 p. 57), which revoked Resolution 780/2019 from 2022-07-01. The top band is blue in all of them.
 
-The values are in Portuguese, as in the resolution: they are part of the API.
+The API names (properties, options, types and constants) are in English, like the rest of the
+package. The **values** stay in Portuguese, exactly as in the resolution: they are legal terms
+(`'particular'`, `'aluguel'`, `'vermelha'`, `'branca'`, the groups `'comercial'`, `'colecao'`…).
 
-| Group (`grupo`) | Use (`uso`)                                                                                                                              | Characters | Background |
+| Group (`group`) | Use (`use`)                                                                                                                              | Characters | Background |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- |
 | `particular`    | `particular` (private)                                                                                                                   | `preta`    | `branca`   |
 | `comercial`     | `aluguel` (for hire), `aprendizagem` (driving school)                                                                                    | `vermelha` | `branca`   |
@@ -64,36 +66,40 @@ gray, `prata` silver, `branca` white.
 ```typescript
 import {
   PlacaVeiculo,
-  type CategoriaDaPlaca,
+  type PlateCategory,
 } from '@devix-tecnologia/value-objects/br'
 
-const forHire = new PlacaVeiculo('ABC1D23', { uso: 'aluguel' })
-forHire.categoria
-// type and value: { grupo: 'comercial'; uso: 'aluguel'; caracteres: 'vermelha'; fundo: 'branca' }
+const forHire = new PlacaVeiculo('ABC1D23', { use: 'aluguel' })
+forHire.category
+// type and value: { group: 'comercial'; use: 'aluguel'; characters: 'vermelha'; background: 'branca' }
 
-const blue = new PlacaVeiculo('ABC1D23', { cor: 'azul' })
-blue.grupo // 'oficial'
-blue.uso // undefined: blue is government or representation, and the color does not say which
+const blue = new PlacaVeiculo('ABC1D23', { color: 'azul' })
+blue.group // 'oficial'
+blue.use // undefined: blue is government or representation, and the color does not say which
 
-new PlacaVeiculo('ABC1D23', { uso: 'aluguel', cor: 'vermelha' }) // does not compile
+new PlacaVeiculo('ABC1D23', { use: 'aluguel', color: 'vermelha' }) // does not compile
 
-function describe(categoria: CategoriaDaPlaca) {
-  if (categoria.grupo === 'colecao') {
-    categoria.fundo // 'branca' | 'preta'
+function describe(category: PlateCategory) {
+  if (category.group === 'colecao') {
+    category.background // 'branca' | 'preta'
   }
 }
 ```
 
 - The color gives the group. When a color serves more than one use (red, blue, gold, green),
-  `uso` is `undefined`: it is never guessed.
+  `use` is `undefined`: it is never guessed.
 - The colors are those of the Mercosul plate (PIV). The old plate had another color table,
   from another resolution, which is not implemented: there the color gives no category
-  (`categoria` is `undefined`), and only the use does (with the PIV colors).
-- Without use or color, `categoria`, `grupo` and `uso` are `undefined`, and everything else
+  (`category` is `undefined`), and only the use does (with the PIV colors).
+- Without use or color, `category`, `group` and `use` are `undefined`, and everything else
   works as before.
-- `equals` compares only the plate characters; `toJSON` includes `categoria` when there is one.
-- `USOS_DO_VEICULO` and `CORES_DOS_CARACTERES` list the accepted values.
-- The constructor throws when the options bring both `uso` and `cor` (in JavaScript, where it
+- `equals` compares only the plate characters; `toJSON` includes `category` when there is one.
+- `VEHICLE_USES` and `CHARACTER_COLORS` list the accepted values. The types are `VehicleUse`,
+  `CharacterColor`, `BackgroundColor`, `PlateGroup`, `PlateCategory` (with `ParticularCategory`,
+  `CommercialCategory`, `OfficialCategory`, `DiplomaticCategory`, `SpecialCategory`,
+  `CollectionCategory`, `MercosulCollectionCategory`, `NationalCollectionCategory`) and
+  `PlateOptions`.
+- The constructor throws when the options bring both `use` and `color` (in JavaScript, where it
   compiles), or a use or color outside Table III.
 
 ## API
@@ -106,9 +112,9 @@ function describe(categoria: CategoriaDaPlaca) {
 - `type`: `'VEHICLE_PLATE'`
 - `version`: implementation version
 - `validation`: description of the validation applied
-- `categoria`: category by use or color (discriminated union on `grupo`), or `undefined`
-- `grupo`: group of the category, or `undefined`
-- `uso`: vehicle use, or `undefined`
+- `category`: category by use or color (discriminated union on `group`), or `undefined`
+- `group`: group of the category, or `undefined`
+- `use`: vehicle use, or `undefined`
 
 ### Methods
 
