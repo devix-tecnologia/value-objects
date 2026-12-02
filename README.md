@@ -64,28 +64,32 @@ import { ClassName } from '@devix-tecnologia/value-objects'
 ## Usage Examples
 
 ```typescript
-import { Phone, CpfCnpj, Base64Image, PlacaVeiculo } from '@devix-tecnologia/value-objects'
+import { Telefone, CpfCnpj, ImagemBase64, PlacaVeiculo } from '@devix-tecnologia/value-objects'
 
-// Phone
-const tel = new Phone('+55 11 91234-5678')
-console.log(tel.isValid()) // true
-console.log(tel.format()) // +55 (11) 91234-5678
+// Telefone
+const tel = new Telefone('+55 11 91234-5678')
+tel.isValid() // true
+tel.formatted // '+55 11 91234-5678'
 
-// CPF/CNPJ
-const doc = new CpfCnpj('123.456.789-09')
-console.log(doc.isValid()) // true
-console.log(doc.format()) // 123.456.789-09
+// CPF/CNPJ (inclusive o CNPJ alfanumérico da Receita Federal, 2026)
+const cpf = new CpfCnpj('529.982.247-25')
+cpf.isValid() // true
+cpf.formatted // '529.982.247-25'
 
-// Base64Image
-const img = new Base64Image(base64String)
-console.log(img.isValid()) // true
-console.log(img.getFormat()) // 'png', 'jpeg', etc.
+const cnpj = new CpfCnpj('12ABC34501DE35')
+cnpj.isValid() // true
+cnpj.formatted // '12.ABC.345/01DE-35'
 
-// Vehicle Plate
-const plate = new PlacaVeiculo('ABC1234')
-console.log(plate.isValid()) // true
-console.log(plate.formatted) // ABC-1234
-console.log(plate.format) // ANTIGA
+// ImagemBase64 (detecta o formato pelos bytes do arquivo)
+const img = new ImagemBase64(base64String)
+img.isValid() // true
+img.format // 'PNG', 'JPEG', 'WEBP'…
+
+// PlacaVeiculo
+const placa = new PlacaVeiculo('ABC1234')
+placa.isValid() // true
+placa.formatted // 'ABC-1234'
+placa.format // 'ANTIGA' (ou 'MERCOSUL')
 ```
 
 ## To Do
