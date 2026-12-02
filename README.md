@@ -1,8 +1,34 @@
+![value-objects](docs/banner.png)
+
+[![npm](https://img.shields.io/npm/v/@devix-tecnologia/value-objects)](https://www.npmjs.com/package/@devix-tecnologia/value-objects)
+[![downloads](https://img.shields.io/npm/dm/@devix-tecnologia/value-objects)](https://www.npmjs.com/package/@devix-tecnologia/value-objects)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/devix-tecnologia/value-objects/actions/workflows/package_deploy.yml/badge.svg)](https://github.com/devix-tecnologia/value-objects/actions/workflows/package_deploy.yml)
+
 # @devix-tecnologia/value-objects
 
 Robust library for manipulation and validation of value objects in JavaScript/TypeScript. Provides utility classes for common data such as phone numbers, documents, and base64 images, ensuring consistent validation and formatting.
 
+Brazilian value objects, validated and formatted: CPF and CNPJ (including the alphanumeric CNPJ that the Receita Federal adopts in 2026), phone numbers, vehicle plates (old and Mercosul) and base64 images. No runtime dependencies; ESM and CommonJS, with types.
+
+## Quick start
+
+```bash
+pnpm add @devix-tecnologia/value-objects   # or: npm i @devix-tecnologia/value-objects
+```
+
+```typescript
+import { CpfCnpj, Telefone, PlacaVeiculo, ImagemBase64 } from '@devix-tecnologia/value-objects'
+
+new CpfCnpj('52998224725').formatted         // '529.982.247-25'
+new CpfCnpj('12ABC34501DE35').isValid()      // true (alphanumeric CNPJ)
+new Telefone('27 97645-5555').formatted      // '+55 27 97645-5555'
+new PlacaVeiculo('abc1d23').formatted        // 'ABC-1D23' (format: 'MERCOSUL')
+new ImagemBase64(dataUri).format             // 'PNG', 'JPEG', 'WEBP'…
+```
+
 ## Table of Contents
+- [Quick start](#quick-start)
 - [Installation](#installation)
 - [Requirements](#requirements)
 - [Import](#import)

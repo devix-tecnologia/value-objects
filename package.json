@@ -31,6 +31,7 @@
     "prepack": "pnpm build",
     "semantic-release": "semantic-release",
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "banner": "node scripts/gerar-banner.ts",
     "lint": "eslint --fix --ext .ts,.tsx --no-error-on-unmatched-pattern --max-warnings=0 --config eslint.config.js src/"
   },
   "author": "Devix Tecnologia Ltda",
@@ -57,6 +58,7 @@
     "@vitest/ui": "^5.1.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
+    "playwright": "^1.65.1",
     "prettier": "^3.10.1",
     "semantic-release": "^26.0.1",
     "taskin": "^5.3.2",
