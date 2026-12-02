@@ -103,7 +103,14 @@ describe('pacote instalado a partir do tarball', () => {
   }))`
 
   const esperado = {
-    exportados: ['CpfCnpj', 'ImagemBase64', 'PlacaVeiculo', 'Telefone'],
+    exportados: [
+      'CORES_DOS_CARACTERES',
+      'CpfCnpj',
+      'ImagemBase64',
+      'PlacaVeiculo',
+      'Telefone',
+      'USOS_DO_VEICULO',
+    ],
     cnpjValido: true,
   }
 
@@ -127,14 +134,112 @@ describe('pacote instalado a partir do tarball', () => {
     expect(JSON.parse(resultado.saida)).toEqual(esperado)
   })
 
+  const PLACA_DE_ALUGUEL = { placa: 'ABC1D23', uso: 'aluguel' }
+
+  const relataBr = `process.stdout.write(JSON.stringify({
+    exportados: Object.keys(br).sort(),
+    cnpjValido: new br.CpfCnpj(${JSON.stringify(CNPJ_VALIDO)}).isValid(),
+    grupo: new br.PlacaVeiculo(${JSON.stringify(PLACA_DE_ALUGUEL.placa)}, { uso: ${JSON.stringify(PLACA_DE_ALUGUEL.uso)} }).grupo,
+    mesmaClasseDaRaiz: br.PlacaVeiculo === vo.PlacaVeiculo,
+  }))`
+
+  const esperadoBr = {
+    exportados: [
+      'CORES_DOS_CARACTERES',
+      'CpfCnpj',
+      'PlacaVeiculo',
+      'USOS_DO_VEICULO',
+    ],
+    cnpjValido: true,
+    grupo: 'comercial',
+    mesmaClasseDaRaiz: true,
+  }
+
+  it('carrega /br com require() num arquivo .cjs', () => {
+    const resultado = rodaNoConsumidor(
+      'carrega-br.cjs',
+      `const br = require(${JSON.stringify(`${NOME_DO_PACOTE}/br`)})\n` +
+        `const vo = require(${JSON.stringify(NOME_DO_PACOTE)})\n${relataBr}\n`
+    )
+
+    expect(resultado.codigo, resultado.erro).toBe(0)
+    expect(JSON.parse(resultado.saida)).toEqual(esperadoBr)
+  })
+
+  it('carrega /br com import num arquivo .mjs', () => {
+    const resultado = rodaNoConsumidor(
+      'carrega-br.mjs',
+      `import * as br from ${JSON.stringify(`${NOME_DO_PACOTE}/br`)}\n` +
+        `import * as vo from ${JSON.stringify(NOME_DO_PACOTE)}\n${relataBr}\n`
+    )
+
+    expect(resultado.codigo, resultado.erro).toBe(0)
+    expect(JSON.parse(resultado.saida)).toEqual(esperadoBr)
+  })
+
+  const tsc = join(raizDoRepositorio, 'node_modules/typescript/bin/tsc')
+
+  // Tipo de /br no consumidor: a categoria do uso informado, fixada no tipo.
+  const usaTiposDeBr = (de: string) =>
+    `import { PlacaVeiculo, type CategoriaComercial } from ${JSON.stringify(de)}\n` +
+    `const placa = new PlacaVeiculo('ABC1D23', { uso: 'aluguel' })\n` +
+    `export const caracteres: 'vermelha' = placa.categoria.caracteres\n` +
+    `export const categoria: CategoriaComercial = placa.categoria\n`
+
+  it.each([
+    ['CommonJS (node16)', 'tipos-br.cts', ['--module', 'node16']],
+    ['ESM (node16)', 'tipos-br.mts', ['--module', 'node16']],
+    [
+      'moduleResolution node10, que só lê typesVersions',
+      'tipos-br-node10.ts',
+      [
+        '--module',
+        'commonjs',
+        '--moduleResolution',
+        'node10',
+        '--ignoreDeprecations',
+        '6.0',
+      ],
+    ],
+  ])(
+    'entrega os tipos de /br a um consumidor %s',
+    (_descricao, arquivo, opcoes) => {
+      writeFileSync(
+        join(pastaDoConsumidor, arquivo),
+        usaTiposDeBr(`${NOME_DO_PACOTE}/br`)
+      )
+
+      const resultado = executa(
+        process.execPath,
+        [tsc, '--noEmit', '--strict', ...opcoes, arquivo],
+        pastaDoConsumidor
+      )
+
+      expect(resultado.codigo, resultado.saida + resultado.erro).toBe(0)
+    }
+  )
+
+  it('a raiz continua exportando os tipos brasileiros', () => {
+    writeFileSync(
+      join(pastaDoConsumidor, 'tipos-raiz.cts'),
+      usaTiposDeBr(NOME_DO_PACOTE)
+    )
+
+    const resultado = executa(
+      process.execPath,
+      [tsc, '--noEmit', '--strict', '--module', 'node16', 'tipos-raiz.cts'],
+      pastaDoConsumidor
+    )
+
+    expect(resultado.codigo, resultado.saida + resultado.erro).toBe(0)
+  })
+
   it('entrega os tipos a um consumidor CommonJS em TypeScript', () => {
     writeFileSync(
       join(pastaDoConsumidor, 'tipos.cts'),
       `import { CpfCnpj } from ${JSON.stringify(NOME_DO_PACOTE)}\n` +
         `export const valido: boolean = new CpfCnpj(${JSON.stringify(CNPJ_VALIDO)}).isValid()\n`
     )
-    const tsc = join(raizDoRepositorio, 'node_modules/typescript/bin/tsc')
-
     const resultado = executa(
       process.execPath,
       [tsc, '--noEmit', '--strict', '--module', 'node16', 'tipos.cts'],
