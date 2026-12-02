@@ -1,137 +1,159 @@
-![value-objects](docs/banner.png)
+# PlacaVeiculo
 
-[![npm](https://img.shields.io/npm/v/@devix-tecnologia/value-objects)](https://www.npmjs.com/package/@devix-tecnologia/value-objects)
-[![downloads](https://img.shields.io/npm/dm/@devix-tecnologia/value-objects)](https://www.npmjs.com/package/@devix-tecnologia/value-objects)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![CI](https://github.com/devix-tecnologia/value-objects/actions/workflows/package_deploy.yml/badge.svg)](https://github.com/devix-tecnologia/value-objects/actions/workflows/package_deploy.yml)
+Value Object para validação e formatação de placas de veículos brasileiros.
 
-# @devix-tecnologia/value-objects
+## Características
 
-Brazilian value objects, validated and formatted: CPF and CNPJ (including the alphanumeric CNPJ that the Receita Federal adopts in 2026), phone numbers, vehicle plates (old and Mercosul) and base64 images. No runtime dependencies; ESM and CommonJS, with types.
+- Valida placas no formato antigo (ABC1234) e Mercosul (ABC1D23)
+- Normaliza automaticamente a entrada (remove espaços, hífens e converte para maiúsculas)
+- Fornece métodos para identificar o formato da placa
 
-## Quick start
+## Uso
 
-```bash
-pnpm add @devix-tecnologia/value-objects   # or: npm i @devix-tecnologia/value-objects
+```typescript
+import { PlacaVeiculo } from '@devix-tecnologia/value-objects/br'
+// ou, como antes: from '@devix-tecnologia/value-objects'
+
+// Formato Antigo
+const placaAntiga = new PlacaVeiculo('ABC-1234')
+console.log(placaAntiga.isValid()) // true
+console.log(placaAntiga.format) // 'ANTIGA'
+console.log(placaAntiga.formatted) // 'ABC-1234'
+console.log(placaAntiga.isOldFormat()) // true
+
+// Formato Mercosul
+const placaMercosul = new PlacaVeiculo('ABC1D23')
+console.log(placaMercosul.isValid()) // true
+console.log(placaMercosul.format) // 'MERCOSUL'
+console.log(placaMercosul.formatted) // 'ABC1D23' (a Mercosul não tem hífen)
+console.log(placaMercosul.isMercosul()) // true
+
+// Validação e comparação
+const placa1 = new PlacaVeiculo('abc1234')
+const placa2 = new PlacaVeiculo('ABC-1234')
+console.log(placa1.equals(placa2)) // true
 ```
+
+## Formatos Aceitos
+
+### Formato Antigo (ABC1234)
+
+- 3 letras seguidas de 4 números
+- Exemplo: `ABC-1234`, `XYZ9876`
+
+### Formato Mercosul (ABC1D23)
+
+- 3 letras + 1 número + 1 letra + 2 números
+- Exemplo: `ABC1D23`, `XYZ9A87`, `ODC8I63` (aceita também com hífen ou espaço na entrada; o `formatted` sai sem hífen)
+
+## Categoria e cores (Resolução Contran nº 969/2022)
+
+O construtor aceita, opcionalmente, o uso do veículo **ou** a cor dos caracteres
+(nunca os dois: não compila) e dá a categoria da placa conforme a Resolução
+Contran nº 969/2022, Anexo I, item 1.1/1.1.1 e Tabela III (DOU de 24/06/2022,
+Edição 118, Seção 1, p. 57), que revogou a Resolução nº 780/2019 a partir de
+01/07/2022. A faixa superior é azul em todas.
+
+| Grupo (`grupo`) | Uso (`uso`)                                                                                                                              | Caracteres | Fundo    |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------- | -------- |
+| `particular`    | `particular`                                                                                                                             | `preta`    | `branca` |
+| `comercial`     | `aluguel`, `aprendizagem`                                                                                                                | `vermelha` | `branca` |
+| `oficial`       | `oficial`, `representacao`                                                                                                               | `azul`     | `branca` |
+| `diplomatico`   | `missao-diplomatica`, `corpo-consular`, `corpo-diplomatico`, `organismo-consular-ou-internacional`, `acordo-de-cooperacao-internacional` | `dourada`  | `branca` |
+| `especial`      | `experiencia`, `fabricante` (de veículos, peças e implementos)                                                                           | `verde`    | `branca` |
+| `colecao`       | `colecao-mercosul` (uso no âmbito do Mercosul)                                                                                           | `cinza`    | `branca` |
+| `colecao`       | `colecao-nacional` (uso restrito ao território nacional)                                                                                 | `prata`    | `preta`  |
 
 ```typescript
 import {
-  CpfCnpj,
-  Telefone,
   PlacaVeiculo,
-  ImagemBase64,
-} from '@devix-tecnologia/value-objects'
+  type CategoriaDaPlaca,
+} from '@devix-tecnologia/value-objects/br'
 
-new CpfCnpj('52998224725').formatted // '529.982.247-25'
-new CpfCnpj('12ABC34501DE35').isValid() // true (alphanumeric CNPJ)
-new Telefone('27 97645-5555').formatted // '+55 27 97645-5555'
-new PlacaVeiculo('abc1d23').formatted // 'ABC1D23' (format: 'MERCOSUL')
-new ImagemBase64(dataUri).format // 'PNG', 'JPEG', 'WEBP'…
+const aluguel = new PlacaVeiculo('ABC1D23', { uso: 'aluguel' })
+aluguel.categoria
+// tipo e valor: { grupo: 'comercial'; uso: 'aluguel'; caracteres: 'vermelha'; fundo: 'branca' }
+
+const azul = new PlacaVeiculo('ABC1D23', { cor: 'azul' })
+azul.grupo // 'oficial'
+azul.uso // undefined: azul é oficial ou representação, e a cor não diz qual
+
+new PlacaVeiculo('ABC1D23', { uso: 'aluguel', cor: 'vermelha' }) // não compila
+
+function descreve(categoria: CategoriaDaPlaca) {
+  if (categoria.grupo === 'colecao') {
+    categoria.fundo // 'branca' | 'preta'
+  }
+}
 ```
 
-Requires Node.js 22 or later. The types work with TypeScript 4.7 or later.
+- Da cor sai o grupo. Quando a cor serve a mais de um uso (vermelha, azul,
+  dourada, verde), o uso fica `undefined`: nunca é inventado.
+- As cores valem para a PIV (Mercosul). A placa no padrão antigo tinha outra
+  tabela de cores, de outra resolução, que não está implementada: nela a cor
+  não dá categoria (`categoria` fica `undefined`), e a categoria só existe para
+  quem informa o uso (com as cores da PIV).
+- Sem uso nem cor, `categoria`, `grupo` e `uso` são `undefined`, e o resto
+  funciona como antes.
+- `equals` compara só os caracteres da placa; `toJSON` inclui `categoria`
+  quando há.
+- `USOS_DO_VEICULO` e `CORES_DOS_CARACTERES` listam os valores aceitos.
 
-### Import paths
+## API
 
-| Path                                 | Exports                                                                           |
-| ------------------------------------ | --------------------------------------------------------------------------------- |
-| `@devix-tecnologia/value-objects`    | Everything: `Telefone`, `ImagemBase64` and, for compatibility, the Brazilian ones |
-| `@devix-tecnologia/value-objects/br` | Brazilian rules: `CpfCnpj`, `PlacaVeiculo` and their types                        |
+### Propriedades
 
-`Telefone` stays in the root: it is international, with the Brazilian rules when the country code is 55.
+- `formatted`: Retorna a placa formatada (`ABC-1234` na antiga; a Mercosul sai sem hífen)
+- `unformatted`: Retorna a placa sem formatação
+- `format`: Retorna o tipo de formato ('ANTIGA', 'MERCOSUL' ou 'INVALID')
+- `type`: Retorna 'VEHICLE_PLATE'
+- `version`: Retorna a versão da implementação
+- `validation`: Retorna descrição da validação aplicada
+- `categoria`: Categoria pelo uso ou pela cor (união discriminada por `grupo`), ou `undefined`
+- `grupo`: Grupo da categoria, ou `undefined`
+- `uso`: Uso do veículo, ou `undefined`
 
-```typescript
-import { CpfCnpj, PlacaVeiculo } from '@devix-tecnologia/value-objects/br'
-```
+### Métodos
 
-## Value objects
+- `isValid(config?)`: Verifica se a placa é válida
+- `equals(other)`: Compara com outra placa
+- `isMercosul()`: Verifica se está no formato Mercosul
+- `isOldFormat()`: Verifica se está no formato antigo
+- `toJSON()`: Retorna representação JSON
+- `toString()`: Retorna placa formatada
 
-Every value object has `isValid()`, `formatted`, `toJSON()`, `toString()` and `equals()`. The class names are in Portuguese, as the domain is Brazilian.
+## Validações
 
-| Class          | What it holds                                                      | Details                                                  |
-| -------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
-| `CpfCnpj`      | CPF or CNPJ, numeric or alphanumeric                               | [src/br/cpf_cnpj](./src/br/cpf_cnpj/README.md)           |
-| `Telefone`     | Phone number, with country code and Brazilian area code (DDD)      | [src/telefone](./src/telefone/README.md)                 |
-| `PlacaVeiculo` | Vehicle plate, old (`ABC-1234`) or Mercosul (`ABC1D23`)            | [src/br/placa_veiculo](./src/br/placa_veiculo/README.md) |
-| `ImagemBase64` | Base64 image or data URI, with the format read from the file bytes | [src/imagem_base64](./src/imagem_base64/README.md)       |
+- Remove espaços e hífens automaticamente
+- Converte para maiúsculas
+- Valida formato de acordo com padrão brasileiro
+- Rejeita placas muito curtas, muito longas ou com caracteres especiais
 
-### CpfCnpj
-
-```typescript
-const cpf = new CpfCnpj('529.982.247-25')
-cpf.isValid() // true
-cpf.formatted // '529.982.247-25'
-
-const cnpj = new CpfCnpj('12ABC34501DE35')
-cnpj.isValid() // true
-cnpj.formatted // '12.ABC.345/01DE-35'
-```
-
-### Telefone
-
-```typescript
-const tel = new Telefone('+55 11 91234-5678')
-tel.isValid() // true
-tel.formatted // '+55 11 91234-5678'
-
-new Telefone({ countryCode: '55', areaCode: '27', phoneNum: '97643-0476' })
-  .formatted // '+55 27 97643-0476'
-```
-
-### PlacaVeiculo
+## Exemplos de Uso
 
 ```typescript
+// Entrada flexível
+const placa1 = new PlacaVeiculo('abc 1234')
+const placa2 = new PlacaVeiculo('ABC-1234')
+const placa3 = new PlacaVeiculo('ABC1234')
+// Todas são equivalentes
+
+// Verificação de formato
+const placa = new PlacaVeiculo('ABC1D23')
+if (placa.isMercosul()) {
+  console.log('Placa no padrão Mercosul')
+}
+
+// Tratamento de erros
+try {
+  const placaInvalida = new PlacaVeiculo('INVALID')
+  placaInvalida.isValid({ raiseException: true })
+} catch (error) {
+  console.error('Placa inválida!')
+}
+
+// Serialização
 const placa = new PlacaVeiculo('ABC1234')
-placa.isValid() // true
-placa.formatted // 'ABC-1234'
-placa.format // 'ANTIGA' ('MERCOSUL' for ABC1D23)
-
+console.log(JSON.stringify(placa.toJSON()))
+// {"type":"VEHICLE_PLATE","value":"ABC1234","formatted":"ABC-1234","format":"ANTIGA","isValid":true,"version":"1.0.0"}
 ```
-
-### ImagemBase64
-
-```typescript
-const img = new ImagemBase64(base64String)
-img.isValid() // true
-img.format // 'PNG', 'JPEG', 'WEBP'…
-```
-
-## Invalid values
-
-- `CpfCnpj`, `PlacaVeiculo` and `ImagemBase64` accept any input in the constructor; `isValid()` tells whether it is valid.
-- `Telefone` throws in the constructor when it cannot read a phone number from the string; pass an object (`{ countryCode, areaCode, phoneNum }`) to build one field by field.
-- `formatted`, `unformatted` and `isValid({ raiseException: true })` throw an `Error` when the value is invalid. Check `isValid()` first when the input comes from a user.
-
-```typescript
-const doc = new CpfCnpj(input)
-if (doc.isValid()) save(doc.formatted)
-```
-
-## Rules and sources
-
-Each rule follows the official source, cited in the tests:
-
-| Value object  | Rule                                                                              | Source                                                                                                                                                                                                                                   |
-| ------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CPF           | Check digits by modulo 11; sequences of a repeated digit are refused              | Receita Federal                                                                                                                                                                                                                          |
-| CNPJ          | Alphanumeric: each character is worth its ASCII code minus 48, then modulo 11     | [Receita Federal FAQ](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf) and [Serpro](https://serpro.gov.br/menu/noticias/videos/calculodvcnpjalfanaumerico.pdf) |
-| Phone         | Brazilian area codes (DDD); subscriber number with 8 digits, or 9 starting with 9 | Anatel, Resolutions 553/2010 and 749/2022                                                                                                                                                                                                |
-| Vehicle plate | Mercosul plate without hyphen (`ABC1D23`); old plate `ABC-1234`                   | Contran, Resolution 780/2019                                                                                                                                                                                                             |
-| Base64 image  | Format by the file signature (magic bytes); data URI as in RFC 2397               | WHATWG MIME Sniffing and each format's specification                                                                                                                                                                                     |
-
-## Changelog
-
-The changes of each version are in the [GitHub releases](https://github.com/devix-tecnologia/value-objects/releases). Versions before 2.6.1 are deprecated on npm: upgrade to the latest 2.x.
-
-## Roadmap
-
-Planned value objects: address, email, person name, money and ZIP code (CEP). Ideas and help are welcome in the [issues](https://github.com/devix-tecnologia/value-objects/issues).
-
-## Contributing
-
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md): fork, create a branch, add tests and open a pull request.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
