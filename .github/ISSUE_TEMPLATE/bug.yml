@@ -1,7 +1,7 @@
 name: Bug in a value object
 description: A value object validates, formats or parses something wrong
-title: "[bug] "
-labels: ["bug"]
+title: '[bug] '
+labels: ['bug']
 body:
   - type: dropdown
     id: value-object
@@ -24,7 +24,7 @@ body:
     attributes:
       label: Version
       description: Output of `npm ls @devix-tecnologia/value-objects`
-      placeholder: "2.7.0"
+      placeholder: '2.7.0'
     validations:
       required: true
   - type: textarea
@@ -42,7 +42,7 @@ body:
     id: expected
     attributes:
       label: Expected and actual result
-      placeholder: "Expected true, got false"
+      placeholder: 'Expected true, got false'
     validations:
       required: true
   - type: input
@@ -50,4 +50,4 @@ body:
     attributes:
       label: Official source of the rule
       description: The law, resolution, RFC or standard that defines the expected behavior, if you know it
-      placeholder: "Receita Federal, IN RFB 2.229/2024"
+      placeholder: 'Receita Federal, IN RFB 2.229/2024'

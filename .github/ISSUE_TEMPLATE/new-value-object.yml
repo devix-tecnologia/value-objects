@@ -1,13 +1,13 @@
 name: New value object
 description: Suggest a value object for the roadmap
-title: "[new] "
-labels: ["enhancement"]
+title: '[new] '
+labels: ['enhancement']
 body:
   - type: input
     id: name
     attributes:
       label: Value object
-      placeholder: "Cep, ChavePix, Money..."
+      placeholder: 'Cep, ChavePix, Money...'
     validations:
       required: true
   - type: dropdown

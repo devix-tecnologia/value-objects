@@ -1,7 +1,7 @@
 name: A rule changed
 description: An official body changed a rule (new format, new digit, new category)
-title: "[rule] "
-labels: ["rule change"]
+title: '[rule] '
+labels: ['rule change']
 body:
   - type: dropdown
     id: value-object
@@ -27,7 +27,7 @@ body:
     id: effective
     attributes:
       label: Effective date
-      placeholder: "2026-07-01"
+      placeholder: '2026-07-01'
   - type: textarea
     id: change
     attributes:

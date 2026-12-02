@@ -172,11 +172,11 @@ The changes of each version are in the [GitHub releases](https://github.com/devi
 
 Next, in this order:
 
-| Value object | Group | Why |
-| --- | --- | --- |
-| `Cep` (ZIP code) | `/br` | Postal code of the Correios, with or without hyphen |
-| `ChavePix` | `/br` | A discriminated union over the objects above: CPF, CNPJ, phone, e-mail or random key |
-| Money | universal | Amount and ISO 4217 currency together, no float, no currency conversion |
+| Value object     | Group     | Why                                                                                  |
+| ---------------- | --------- | ------------------------------------------------------------------------------------ |
+| `Cep` (ZIP code) | `/br`     | Postal code of the Correios, with or without hyphen                                  |
+| `ChavePix`       | `/br`     | A discriminated union over the objects above: CPF, CNPJ, phone, e-mail or random key |
+| Money            | universal | Amount and ISO 4217 currency together, no float, no currency conversion              |
 
 Later candidates: e-mail, a validity period (start and end, "as of an instant"), geographic coordinates, GTIN/EAN barcodes, VIN, IBAN, country, language and currency codes; and, in `/br`, the bank slip (boleto), the NF-e access key, the state tax registration (Inscrição Estadual), RENAVAM, CNH, PIS/PASEP/NIT, voter ID and the national health card (CNS).
 
