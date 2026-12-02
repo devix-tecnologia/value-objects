@@ -74,9 +74,13 @@ the country code is 55. The root still re-exports the Brazilian value objects, s
 
 - **Members are in English** everywhere: `isValid`, `formatted`, `toJSON`, `equals`, `category`,
   `convert`…
-- **Universal classes are in English**: `Phone`, `Base64Image`, `Measure`. The former names
-  `Telefone` and `ImagemBase64` stay as aliases of the same class (`Telefone === Phone`), types
-  included, so nothing breaks.
+- **Universal classes are in English**, with Portuguese aliases of the same class at the root:
+  `Phone`/`Telefone`, `Base64Image`/`ImagemBase64`, `Measure`/`Medida` (and the factory
+  `measure`/`medida`, the types `Dimension`/`Grandeza` and `Unit`/`Unidade`). `Telefone === Phone`,
+  so you can pick either name, and code written with the former names keeps working.
+- **Members have one name only, in English**: the aliases cover class and type names, not methods.
+- **`/br` is about Brazilian rules, not about the Portuguese language**: it holds only what a
+  Brazilian rule defines; universal value objects never move there.
 - **Brazilian classes are in Portuguese**, because they are terms of Brazilian law: `CpfCnpj`,
   `PlacaVeiculo` (and, later, `Cep`, `ChavePix`). Values taken from a Brazilian rule stay in
   Portuguese too, as the rule writes them (`'aluguel'`, `'vermelha'`).
@@ -86,13 +90,13 @@ the country code is 55. The root still re-exports the Brazilian value objects, s
 Every value object has `isValid()`, `formatted`, `toJSON()`, `toString()` and `equals()`, plus
 `type`, `version` and `validation` metadata.
 
-| Class          | Path  | What it holds                                                                             | Details                                    |
-| -------------- | ----- | ----------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `Phone`        | root  | Phone number, with country code and Brazilian area code (DDD) (alias `Telefone`)          | [README](./src/telefone/README.md)         |
-| `Base64Image`  | root  | Base64 image or data URI, with the format read from the file bytes (alias `ImagemBase64`) | [README](./src/imagem_base64/README.md)    |
-| `Measure`      | root  | A value in a unit (`10 L`, `5 km`), with the dimension in the type and exact conversions  | [README](./src/measure/README.md)          |
-| `CpfCnpj`      | `/br` | CPF or CNPJ, numeric or alphanumeric                                                      | [README](./src/br/cpf_cnpj/README.md)      |
-| `PlacaVeiculo` | `/br` | Vehicle plate, old (`ABC-1234`) or Mercosul (`ABC1D23`), with its category and colors     | [README](./src/br/placa_veiculo/README.md) |
+| Class          | Path  | What it holds                                                                                             | Details                                    |
+| -------------- | ----- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `Phone`        | root  | Phone number, with country code and Brazilian area code (DDD) (alias `Telefone`)                          | [README](./src/telefone/README.md)         |
+| `Base64Image`  | root  | Base64 image or data URI, with the format read from the file bytes (alias `ImagemBase64`)                 | [README](./src/imagem_base64/README.md)    |
+| `Measure`      | root  | A value in a unit (`10 L`, `5 km`), with the dimension in the type and exact conversions (alias `Medida`) | [README](./src/measure/README.md)          |
+| `CpfCnpj`      | `/br` | CPF or CNPJ, numeric or alphanumeric                                                                      | [README](./src/br/cpf_cnpj/README.md)      |
+| `PlacaVeiculo` | `/br` | Vehicle plate, old (`ABC-1234`) or Mercosul (`ABC1D23`), with its category and colors                     | [README](./src/br/placa_veiculo/README.md) |
 
 ### Phone
 

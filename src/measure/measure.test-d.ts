@@ -6,6 +6,7 @@ import {
   convert,
   measure,
   subtract,
+  type Dimension,
   type DimensionOf,
   type MeasureJSON,
   type MeasureOf,
@@ -112,5 +113,15 @@ describe('Measure types', () => {
   it('the constructor is private: use measure() or Measure.of()', () => {
     // @ts-expect-error private constructor
     new Measure(10, 'liter')
+  })
+})
+
+describe('aliases em português', () => {
+  it('Medida, medida, Grandeza e Unidade são os mesmos que Measure, measure, Dimension e Unit', async () => {
+    const raiz = await import('../index.js')
+    expectTypeOf(raiz.Medida).toEqualTypeOf(raiz.Measure)
+    expectTypeOf(raiz.medida(10, 'liter')).toEqualTypeOf<Measure<'volume', 'liter'>>()
+    expectTypeOf<import('../index.js').Grandeza>().toEqualTypeOf<Dimension>()
+    expectTypeOf<import('../index.js').Unidade>().toEqualTypeOf<Unit>()
   })
 })
