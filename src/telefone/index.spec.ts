@@ -131,14 +131,14 @@ describe('Telefone', () => {
   // (Resolução Anatel nº 553/2010; Regulamento Geral de Numeração, Resolução nº 749/2022).
   // Não existe número de 9 dígitos que não comece por 9.
   describe('Número do assinante no plano de numeração brasileiro', () => {
-    it.fails.each(['27 87643-0565', '27 37643-0565', '+55 11 12345-6789'])(
+    it.each(['27 87643-0565', '27 37643-0565', '+55 11 12345-6789'])(
       'rejeita número de 9 dígitos que não começa por 9 (%s)',
       (entrada) => {
         expect(new Telefone(entrada).isValid()).toBe(false)
       }
     )
 
-    it.fails.each(['', '123', '9764-305', '976430565123'])(
+    it.each(['', '123', '9764-305', '976430565123'])(
       'rejeita, via objeto, número brasileiro sem 8 ou 9 dígitos (%s)',
       (phoneNum) => {
         const tel = new Telefone({
@@ -150,17 +150,14 @@ describe('Telefone', () => {
       }
     )
 
-    it.fails(
-      'rejeita, via objeto, número de 9 dígitos que não começa por 9',
-      () => {
-        const tel = new Telefone({
-          countryCode: '55',
-          areaCode: '27',
-          phoneNum: '87643-0565',
-        })
-        expect(tel.isValid()).toBe(false)
-      }
-    )
+    it('rejeita, via objeto, número de 9 dígitos que não começa por 9', () => {
+      const tel = new Telefone({
+        countryCode: '55',
+        areaCode: '27',
+        phoneNum: '87643-0565',
+      })
+      expect(tel.isValid()).toBe(false)
+    })
 
     it('continua aceitando fixo de 8 dígitos e celular de 9 dígitos', () => {
       expect(new Telefone('27 3557-7789').isValid()).toBe(true)

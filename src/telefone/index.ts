@@ -41,12 +41,15 @@ class Telefone implements IBaseClassNumbers {
       this._countryCode = '55'
       this._areaCode = tel.slice(0, 2)
       this._phoneNum = tel.slice(2)
-      this._isValid = this.isDDDValid()
+      this._isValid = this.isDDDValid() && this.isSubscriberNumberValid()
     } else if (tel.length === 12 || tel.length === 13) {
       this._countryCode = tel.slice(0, 2)
       this._areaCode = tel.slice(2, 4)
       this._phoneNum = tel.slice(4)
-      this._isValid = this.isDDDValid() && this._countryCode === '55'
+      this._isValid =
+        this._countryCode === '55' &&
+        this.isDDDValid() &&
+        this.isSubscriberNumberValid()
     } else {
       throw new Error(
         'Could not parse phone number from string. Try creating the record using an object { countryCode: string; areaCode: string; phoneNum: string }'
@@ -60,7 +63,10 @@ class Telefone implements IBaseClassNumbers {
     this._phoneNum = phone.phoneNum.replace(/[^\d]+/g, '')
 
     if (this._countryCode === '55') {
-      this._isValid = this.isDDDValid() && this.isCountryCodeValid()
+      this._isValid =
+        this.isDDDValid() &&
+        this.isSubscriberNumberValid() &&
+        this.isCountryCodeValid()
     } else {
       this._isValid = this.isCountryCodeValid()
     }
@@ -144,6 +150,15 @@ class Telefone implements IBaseClassNumbers {
 
   private isDDDValid(): boolean {
     return DDD[this._areaCode] !== undefined
+  }
+
+  /**
+   * Número do assinante no plano de numeração brasileiro (Anatel): 8 dígitos (fixo) ou
+   * 9 dígitos (celular), e o nono dígito do celular é sempre 9, à esquerda
+   * (Resolução Anatel nº 553/2010; Regulamento Geral de Numeração, Resolução nº 749/2022).
+   */
+  private isSubscriberNumberValid(): boolean {
+    return /^(\d{8}|9\d{8})$/.test(this._phoneNum)
   }
 
   private isCountryCodeValid(): boolean {
