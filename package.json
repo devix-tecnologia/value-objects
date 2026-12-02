@@ -39,7 +39,8 @@
     "semantic-release": "semantic-release",
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
     "banner": "node scripts/gerar-banner.ts",
-    "lint": "eslint --fix --ext .ts,.tsx --no-error-on-unmatched-pattern --max-warnings=0 --config eslint.config.js src/"
+    "lint": "eslint --fix --ext .ts,.tsx --no-error-on-unmatched-pattern --max-warnings=0 --config eslint.config.js src/",
+    "timeline": "node scripts/gerar-banner.ts timeline"
   },
   "author": "Devix Tecnologia Ltda",
   "contributors": [
