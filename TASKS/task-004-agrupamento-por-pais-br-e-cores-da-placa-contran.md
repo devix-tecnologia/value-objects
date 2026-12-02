@@ -16,6 +16,10 @@ Subcaminho @devix-tecnologia/value-objects/br com CpfCnpj e PlacaVeiculo (raiz c
 - [x] Construtor com `{ uso }` ou `{ cor }` (nunca os dois); cor ambígua deixa o uso indefinido
 - [x] `equals` só pelos caracteres; `toJSON` com a categoria quando houver
 - [x] Testes de tipo (`expectTypeOf`, `@ts-expect-error`)
+- [x] Membros, opções, tipos e constantes em inglês (decisão de 02/12/2026): `category`, `group`,
+  `use`, `characters`, `background`; `{ use }`/`{ color }`; `VehicleUse`, `CharacterColor`,
+  `BackgroundColor`, `PlateGroup`, `PlateCategory` e variantes, `PlateOptions`; `VEHICLE_USES`,
+  `CHARACTER_COLORS`. Os valores da Resolução continuam em português (termos legais)
 
 ## Notes
 
@@ -34,7 +38,15 @@ cores pela Resolução Contran nº 969/2022, Anexo I, item 1.1/1.1.1 e Tabela II
   dado, porque o texto do Anexo I não foi lido na fonte (o PDF do gov.br não abriu pela
   ferramenta). Acrescentar com a tabela à mão.
 
+### Nomes (decisão de Sidarta, 02/12/2026)
+
+Membros sempre em inglês; classes universais em inglês (`Phone`, `Base64Image`, `Measure`, com
+`Telefone` e `ImagemBase64` como aliases do mesmo construtor); classes de `/br` em português
+(`CpfCnpj`, `PlacaVeiculo`), porque são termos da lei. A categoria da placa ainda não tinha sido
+publicada, então a troca para inglês não é quebra.
+
 ### Entrega
 
 Branch `feat/agrupamento-e-cores-da-placa` (worktree `value-objects-2.7`): commits `feat:`
-(/br; categoria) e `test:` (categoria com testes de tipo; pacote /br).
+(/br; categoria) e `test:` (categoria com testes de tipo; pacote /br); `refactor:` (placa com
+nomes em inglês) e `feat:` (aliases `Phone`/`Telefone` e `Base64Image`/`ImagemBase64`).
