@@ -1,6 +1,6 @@
 # 🧩 Task 009 — Email, Domain e Url na raiz, com aliases em português
 
-- Status: pending
+- Status: in-progress
 - Type: feat
 - Assignee: sidartaveloso
 
