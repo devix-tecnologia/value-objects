@@ -4,6 +4,9 @@
 export { Phone, Telefone, type PhoneInput } from './telefone/index.js'
 export { Base64Image, ImagemBase64 } from './imagem_base64/index.js'
 export * from './measure/index.js'
+export { Domain, Dominio } from './domain/index.js'
+export { Email, EnderecoDeEmail } from './email/index.js'
+export { Url, type UrlOptions } from './url/index.js'
 
 // Regras brasileiras, também em `@devix-tecnologia/value-objects/br`.
 // Reexportadas aqui para não quebrar quem importa da raiz.
