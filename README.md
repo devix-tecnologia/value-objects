@@ -75,7 +75,8 @@ the country code is 55. The root still re-exports the Brazilian value objects, s
 - **Members are in English** everywhere: `isValid`, `formatted`, `toJSON`, `equals`, `category`,
   `convert`…
 - **Universal classes are in English**, with Portuguese aliases of the same class at the root:
-  `Phone`/`Telefone`, `Base64Image`/`ImagemBase64`, `Measure`/`Medida` (and the factory
+  `Phone`/`Telefone`, `Base64Image`/`ImagemBase64`, `Measure`/`Medida`, `Email`/`EnderecoDeEmail`,
+  `Domain`/`Dominio` (and the factory
   `measure`/`medida`, the types `Dimension`/`Grandeza` and `Unit`/`Unidade`). `Telefone === Phone`,
   so you can pick either name, and code written with the former names keeps working.
 - **Members have one name only, in English**: the aliases cover class and type names, not methods.
@@ -95,6 +96,9 @@ Every value object has `isValid()`, `formatted`, `toJSON()`, `toString()` and `e
 | `Phone`        | root  | Phone number, with country code and Brazilian area code (DDD) (alias `Telefone`)                          | [README](./src/telefone/README.md)         |
 | `Base64Image`  | root  | Base64 image or data URI, with the format read from the file bytes (alias `ImagemBase64`)                 | [README](./src/imagem_base64/README.md)    |
 | `Measure`      | root  | A value in a unit (`10 L`, `5 km`), with the dimension in the type and exact conversions (alias `Medida`) | [README](./src/measure/README.md)          |
+| `Email`        | root  | E-mail address, lowercased, with the domain in ASCII and `isFrom(domain)` (alias `EnderecoDeEmail`)       | [README](./src/email/README.md)            |
+| `Domain`       | root  | Domain name, with `isSameOrSubdomainOf` by exact label suffix (alias `Dominio`)                           | [README](./src/domain/README.md)           |
+| `Url`          | root  | http(s) URL whose host is a domain, with `isWithin(domain, path)`                                         | [README](./src/url/README.md)              |
 | `CpfCnpj`      | `/br` | CPF or CNPJ, numeric or alphanumeric                                                                      | [README](./src/br/cpf_cnpj/README.md)      |
 | `PlacaVeiculo` | `/br` | Vehicle plate, old (`ABC-1234`) or Mercosul (`ABC1D23`), with its category and colors                     | [README](./src/br/placa_veiculo/README.md) |
 
